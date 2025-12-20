@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Tarifs - Guide Omra Sérénité</title>
+    <style>
+        :root {
+            --color-white: #FFFFFF;
+            --color-beige-light: #F5F1E6;
+            --color-gold: #D4AF37;
+            --color-gold-light: #E8C547;
+            --color-gold-dark: #B8941F;
+            --color-black: #1A1A1A;
+            --color-gray: #86868b;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-white);
+            color: var(--color-black);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: var(--color-gold);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 5px 12px;
+            border: 1px solid var(--color-gold);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--color-black);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border-color: transparent;
+        }
+
+        /* HERO SECTION */
+        .hero-tarifs {
+            background: linear-gradient(135deg, var(--color-black), #2a2a2a);
+            padding: 100px 50px 80px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-tarifs h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tarifs p {
+            font-size: 1.2rem;
+            color: var(--color-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* PRICING SECTION */
+        .pricing-section {
+            padding: 80px 50px;
+            background: linear-gradient(180deg, #fff 0%, var(--color-beige-light) 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.2);
+        }
+
+        .pricing-card.vip {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(232, 197, 71, 0.05));
+            border: 2px solid var(--color-gold);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-price {
+            font-size: 4rem;
+            font-weight: 700;
+            margin: 20px 0;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-price span {
+            font-size: 1.5rem;
+        }
+
+        .pricing-duration {
+            color: var(--color-gray);
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .features-title {
+            font-size: 1.2rem;
+            color: var(--color-gold);
+            margin: 30px 0 20px;
+            font-weight: 600;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--color-gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .hotel-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hotel-section h3 {
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .hotel-option {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--color-gold);
+        }
+
+        .hotel-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .hotel-distance {
+            font-size: 0.95rem;
+            color: var(--color-gray);
+        }
+
+        .hotel-features {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hotel-feature-tag {
+            background: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--color-gold);
+            border: 1px solid var(--color-gold);
+        }
+
+        .btn-reserve {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .btn-reserve:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* COMPARISON TABLE */
+        .comparison-section {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--color-black), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .comparison-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--color-beige-light);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .check-icon {
+            color: var(--color-gold);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--color-black), #2a2a2a);
+            color: var(--color-white);
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        footer h3 {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        footer p {
+            color: var(--color-gray);
+            margin: 8px 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-tarifs h1 {
+                font-size: 2.5rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">✨ Omra Guide</a>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="index.html" data-fr="Accueil" data-nl="Home">Accueil</a></li>
+                    <li><a href="tarifs.html" data-fr="Tarifs" data-nl="Tarieven">Tarifs</a></li>
+                    <li><a href="index.html#rites" data-fr="Les Rites" data-nl="De Riten">Les Rites</a></li>
+                    <li><a href="#contact" data-fr="Contact" data-nl="Contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLang('fr')">FR</button>
+                <button class="lang-btn" onclick="switchLang('nl')">NL</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-tarifs">
+        <h1 data-fr="Nos Formules Omra" data-nl="Onze Omra Formules">Nos Formules Omra</h1>
+        <p data-fr="Choisissez la formule qui correspond à vos besoins et votre budget" 
+           data-nl="Kies de formule die bij uw behoeften en budget past">
+           Choisissez la formule qui correspond à vos besoins et votre budget
+        </p>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-grid">
+            <!-- FORMULE NORMAL -->
+            <div class="pricing-card">
+                <span class="pricing-badge" data-fr="FORMULE NORMALE" data-nl="NORMALE FORMULE">FORMULE NORMALE</span>
+                <h2 data-fr="Essentielle" data-nl="Essentieel">Essentielle</h2>
+                <div class="pricing-price">1400<span>€</span></div>
+                <p class="pricing-duration" data-fr="par personne • 15 jours / 14 nuits" 
+                   data-nl="per persoon • 15 dagen / 14 nachten">
+                   par personne • 15 jours / 14 nuits
+                </p>
+
+                <h4 class="features-title" data-fr="✈️ Inclus dans la formule" data-nl="✈️ Inbegrepen in de formule">✈️ Inclus dans la formule</h4>
+                <ul class="pricing-features">
+                    <li data-fr="Vol aller-retour inclus" data-nl="Retourvlucht inbegrepen">Vol aller-retour inclus</li>
+                    <li data-fr="Transport Mecca - Médine - Aéroport" data-nl="Vervoer Mekka - Medina - Luchthaven">Transport Mecca - Médine - Aéroport</li>
+                    <li data-fr="Visa Omra inclus" data-nl="Omra visum inbegrepen">Visa Omra inclus</li>
+                    <li data-fr="Guide francophone expérimenté" data-nl="Ervaren Franstalige gids">Guide francophone expérimenté</li>
+                    <li data-fr="Pension complète (petit-déj, déjeuner, dîner)" data-nl="Volpension (ontbijt, lunch, diner)">Pension complète (petit-déj, déjeuner, dîner)</li>
+                    <li data-fr="Assurance voyage" data-nl="Reisverzekering">Assurance voyage</li>
+                    <li data-fr="Valise de 23kg incluse" data-nl="23kg koffer inbegrepen">Valise de 23kg incluse</li>
+                </ul>
+
+                <div class="hotel-section">
+                    <h3 data-fr="🕌 Hébergement à La Mecque" data-nl="🕌 Accommodatie in Mekka">🕌 Hébergement à La Mecque</h3>
+                    
+                    <div class="hotel-option">
+                        <div class="hotel-name">Al Safwah Royale Orchid Hotel ⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="800 mètres du Haram • 10 min à pied" 
+                             data-nl="800 meter van Haram • 10 min lopen">
+                             800 mètres du Haram • 10 min à pied
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">WiFi gratuit</span>
+                            <span class="hotel-feature-tag">Climatisation</span>
+                            <span class="hotel-feature-tag">Chambre double</span>
+                        </div>
+                    </div>
+
+                    <div class="hotel-option">
+                        <div class="hotel-name">Elaf Kinda Hotel ⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="900 mètres du Haram • 12 min à pied" 
+                             data-nl="900 meter van Haram • 12 min lopen">
+                             900 mètres du Haram • 12 min à pied
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">WiFi gratuit</span>
+                            <span class="hotel-feature-tag">Climatisation</span>
+                            <span class="hotel-feature-tag">Restaurant</span>
+                        </div>
+                    </div>
+
+                    <h3 data-fr="🕊️ Hébergement à Médine" data-nl="🕊️ Accommodatie in Medina">🕊️ Hébergement à Médine</h3>
+                    
+                    <div class="hotel-option">
+                        <div class="hotel-name">Taiba Arac Hotel ⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="600 mètres de la Mosquée du Prophète • 8 min à pied" 
+                             data-nl="600 meter van de Profetenmoskee • 8 min lopen">
+                             600 mètres de la Mosquée du Prophète • 8 min à pied
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">WiFi gratuit</span>
+                            <span class="hotel-feature-tag">Climatisation</span>
+                            <span class="hotel-feature-tag">Chambre double</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/32123456789?text=Bonjour, je suis intéressé par la Formule Normale à 1400€" class="btn-reserve" data-fr="Réserver cette formule" data-nl="Reserveer deze formule">Réserver cette formule</a>
+            </div>
+
+            <!-- FORMULE VIP -->
+            <div class="pricing-card vip">
+                <span class="pricing-badge" data-fr="FORMULE VIP ⭐" data-nl="VIP FORMULE ⭐">FORMULE VIP ⭐</span>
+                <h2 data-fr="Premium" data-nl="Premium">Premium</h2>
+                <div class="pricing-price">1500<span>€</span></div>
+                <p class="pricing-duration" data-fr="par personne • 15 jours / 14 nuits" 
+                   data-nl="per persoon • 15 dagen / 14 nachten">
+                   par personne • 15 jours / 14 nuits
+                </p>
+
+                <h4 class="features-title" data-fr="✨ Tout de la formule normale PLUS:" data-nl="✨ Alles van de normale formule PLUS:">✨ Tout de la formule normale PLUS:</h4>
+                <ul class="pricing-features">
+                    <li data-fr="Hôtels 5 étoiles face au Haram" data-nl="5-sterren hotels tegenover Haram">Hôtels 5 étoiles face au Haram</li>
+                    <li data-fr="Vue directe sur la Kaaba" data-nl="Direct zicht op de Kaaba">Vue directe sur la Kaaba</li>
+                    <li data-fr="Transport privé VIP climatisé" data-nl="VIP privé vervoer met airco">Transport privé VIP climatisé</li>
+                    <li data-fr="Guide personnel dédié (ratio 1/10)" data-nl="Toegewijde persoonlijke gids (1/10)">Guide personnel dédié (ratio 1/10)</li>
+                    <li data-fr="Repas premium + collations" data-nl="Premium maaltijden + snacks">Repas premium + collations</li>
+                    <li data-fr="Kit de pèlerin complet offert" data-nl="Compleet pelgrimskit aangeboden">Kit de pèlerin complet offert</li>
+                    <li data-fr="Zam-Zam 10L offert" data-nl="10L Zam-Zam aangeboden">Zam-Zam 10L offert</li>
+                    <li data-fr="Service conciergerie 24/7" data-nl="24/7 conciërge service">Service conciergerie 24/7</li>
+                </ul>
+
+                <div class="hotel-section">
+                    <h3 data-fr="🕌 Hébergement à La Mecque" data-nl="🕌 Accommodatie in Mekka">🕌 Hébergement à La Mecque</h3>
+                    
+                    <div class="hotel-option">
+                        <div class="hotel-name">Swissotel Makkah ⭐⭐⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="Vue directe sur le Haram • 200 mètres • 3 min à pied" 
+                             data-nl="Direct zicht op Haram • 200 meter • 3 min lopen">
+                             Vue directe sur le Haram • 200 mètres • 3 min à pied
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">Vue sur Kaaba</span>
+                            <span class="hotel-feature-tag">Room Service 24/7</span>
+                            <span class="hotel-feature-tag">Restaurant buffet</span>
+                            <span class="hotel-feature-tag">Spa</span>
+                        </div>
+                    </div>
+
+                    <div class="hotel-option">
+                        <div class="hotel-name">Pullman Zamzam Makkah ⭐⭐⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="150 mètres du Haram • 2 min à pied" 
+                             data-nl="150 meter van Haram • 2 min lopen">
+                             150 mètres du Haram • 2 min à pied
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">Luxe</span>
+                            <span class="hotel-feature-tag">Restaurant 5★</span>
+                            <span class="hotel-feature-tag">Conciergerie</span>
+                        </div>
+                    </div>
+
+                    <h3 data-fr="🕊️ Hébergement à Médine" data-nl="🕊️ Accommodatie in Medina">🕊️ Hébergement à Médine</h3>
+                    
+                    <div class="hotel-option">
+                        <div class="hotel-name">Oberoi Madina ⭐⭐⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="Vue sur la Mosquée du Prophète • 100 mètres" 
+                             data-nl="Zicht op Profetenmoskee • 100 meter">
+                             Vue sur la Mosquée du Prophète • 100 mètres
+                        </div>
+                        <div class="hotel-features">
+                            <span class="hotel-feature-tag">Vue Mosquée</span>
+                            <span class="hotel-feature-tag">Luxe 5★</span>
+                            <span class="hotel-feature-tag">Service Premium</span>
+                            <span class="hotel-feature-tag">Spa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/32123456789?text=Bonjour, je suis intéressé par la Formule VIP à 1500€" class="btn-reserve" data-fr="Réserver cette formule" data-nl="Reserveer deze formule">Réserver cette formule</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <h2 class="section-title" data-fr="Comparaison des Formules" data-nl="Vergelijking van Formules">Comparaison des Formules</h2>
+        
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-fr="Prestations" data-nl="Services">Prestations</th>
+                        <th data-fr="Normal" data-nl="Normaal">Normal</th>
+                        <th data-fr="VIP" data-nl="VIP">VIP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-fr="Vol + Visa + Assurance" data-nl="Vlucht + Visum + Verzekering">Vol + Visa + Assurance</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Pension complète" data-nl="Volpension">Pension complète</td>
+                        <td><span class="check-icon">✓</span></td>
+                        <td><span class="check-icon">✓✓</span></td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Distance du Haram" data-nl="Afstand tot Haram">Distance du Haram</td>
+                        <td>800-900m</td>
+                        <td>150-200m</td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Vue sur Kaaba" data-nl="Zicht op Kaaba">Vue sur Kaaba</td>
+                        <td>—</td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Transport" data-nl="Vervoer">Transport</td>
+                        <td data-fr="Bus collectif" data-nl="Groepsbus">Bus collectif</td>
+                        <td data-fr="Véhicule privé VIP" data-nl="VIP privévoertuig">Véhicule privé VIP</td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Guide" data-nl="Gids">Guide</td>
+                        <td>1 pour 30</td>
+                        <td>1 pour 10</td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Kit pèlerin" data-nl="Pelgrimskit">Kit pèlerin</td>
+                        <td>—</td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                    <tr>
+                        <td data-fr="Zam-Zam 10L" data-nl="Zam-Zam 10L">Zam-Zam 10L</td>
+                        <td>—</td>
+                        <td><span class="check-icon">✓</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>✨ Guide Omra Sérénité</h3>
+        <p data-fr="📞 Téléphone: +32 123 456 789" data-nl="📞 Telefoon: +32 123 456 789">📞 Téléphone: +32 123 456 789</p>
+        <p data-fr="📧 Email: contact@barakah-omrah.com" data-nl="📧 Email: contact@barakah-omrah.com">📧 Email: contact@barakah-omrah.com</p>
+        <p data-fr="📍 Bruxelles, Belgique" data-nl="📍 Brussel, België">📍 Bruxelles, Belgique</p>
+        <p style="margin-top: 20px;" data-fr="Fait avec intention et soin." data-nl="Gemaakt met intentie en zorg.">Fait avec intention et soin.</p>
+        <p>&copy; 2024 - <span data-fr="Tous droits réservés" data-nl="Alle rechten voorbehouden">Tous droits réservés</span></p>
+    </footer>
