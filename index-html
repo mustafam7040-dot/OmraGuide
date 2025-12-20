@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Omra Sérénité - Le Voyage d'une Vie</title>
+    <style>
+        /* --- CONFIGURATION GÉNÉRALE --- */
+        :root {
+            --color-white: #FFFFFF;
+            --color-beige-light: #F5F1E6;
+            --color-gold: #D4AF37;
+            --color-gold-light: #E8C547;
+            --color-gold-dark: #B8941F;
+            --color-black: #1A1A1A;
+            --color-gray: #86868b;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-white);
+            color: var(--color-black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+            color: var(--color-black);
+        }
+
+        nav a:hover {
+            color: var(--color-gold);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 5px 12px;
+            border: 1px solid var(--color-gold);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--color-black);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border-color: transparent;
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1565552629477-0dfdc6326c2e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--color-white);
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(212, 175, 55, 0.15) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: var(--color-white);
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- PRICING SECTION (Apple Style) --- */
+        .pricing-section {
+            padding: 100px 50px;
+            background: linear-gradient(180deg, #fff 0%, var(--color-beige-light) 100%);
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .pricing-header h2 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--color-black), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-header p {
+            font-size: 1.2rem;
+            color: var(--color-gray);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .pricing-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.2);
+        }
+
+        .pricing-card.vip {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(232, 197, 71, 0.05));
+            border: 2px solid var(--color-gold);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: var(--color-black);
+        }
+
+        .pricing-price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .pricing-features li {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--color-gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .hotel-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hotel-section h4 {
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .hotel-option {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--color-gold);
+        }
+
+        .hotel-name {
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 5px;
+        }
+
+        .hotel-distance {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+        }
+
+        .btn-choose {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 30px;
+        }
+
+        .btn-choose:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- STEPS SECTION --- */
+        .steps-section {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 70px;
+            background: linear-gradient(135deg, var(--color-black), var(--color-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, white, rgba(245, 241, 230, 0.5));
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.25);
+        }
+
+        .card-number {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-serif);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin: 20px 0 15px;
+            color: var(--color-black);
+        }
+
+        .card p {
+            color: var(--color-gray);
+            line-height: 1.7;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: linear-gradient(135deg, var(--color-black), #2a2a2a);
+            color: var(--color-white);
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        footer h3 {
+            background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        footer p {
+            color: var(--color-gray);
+            margin: 8px 0;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">✨ Omra Guide</div>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="#tarifs" data-fr="Tarifs" data-nl="Tarieven">Tarifs</a></li>
+                    <li><a href="#rites" data-fr="Les Rites" data-nl="De Riten">Les Rites</a></li>
+                    <li><a href="#conseils" data-fr="Conseils" data-nl="Advies">Conseils</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="switchLang('fr')">FR</button>
+                <button class="lang-btn" onclick="switchLang('nl')">NL</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-fr="Le Voyage du Cœur" data-nl="De Reis van het Hart">Le Voyage du Cœur</h1>
+            <p data-fr="Un guide complet, pas à pas, pour accomplir votre Omra avec sérénité, compréhension et dévotion." 
+               data-nl="Een volledige gids, stap voor stap, om uw Omra met sereniteit, begrip en toewijding te voltooien.">
+               Un guide complet, pas à pas, pour accomplir votre Omra avec sérénité, compréhension et dévotion.
+            </p>
+            <a href="#tarifs" class="btn-gold" data-fr="Découvrir nos offres" data-nl="Ontdek onze aanbiedingen">Découvrir nos offres</a>
+        </div>
+    </section>
+
+    <section id="tarifs" class="pricing-section">
+        <div class="pricing-header">
+            <h2 data-fr="Choisissez votre formule" data-nl="Kies uw formule">Choisissez votre formule</h2>
+            <p data-fr="Des packages conçus pour chaque pèlerin" data-nl="Pakketten ontworpen voor elke pelgrim">Des packages conçus pour chaque pèlerin</p>
+        </div>
+
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <span class="pricing-badge" data-fr="NORMAL" data-nl="NORMAAL">NORMAL</span>
+                <h3 data-fr="Formule Essentielle" data-nl="Essentiële Formule">Formule Essentielle</h3>
+                <div class="pricing-price">1400€</div>
+                <ul class="pricing-features">
+                    <li data-fr="Vol aller-retour inclus" data-nl="Retourvlucht inbegrepen">Vol aller-retour inclus</li>
+                    <li data-fr="15 jours / 14 nuits" data-nl="15 dagen / 14 nachten">15 jours / 14 nuits</li>
+                    <li data-fr="Transport Mecca - Médine" data-nl="Vervoer Mekka - Medina">Transport Mecca - Médine</li>
+                    <li data-fr="Guide francophone" data-nl="Franstalige gids">Guide francophone</li>
+                    <li data-fr="Pension complète" data-nl="Volpension">Pension complète</li>
+                </ul>
+
+                <div class="hotel-section">
+                    <h4 data-fr="🕌 Hôtels à La Mecque" data-nl="🕌 Hotels in Mekka">🕌 Hôtels à La Mecque</h4>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Al Safwah Royale Orchid</div>
+                        <div class="hotel-distance" data-fr="800m du Haram" data-nl="800m van Haram">800m du Haram</div>
+                    </div>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Elaf Kinda Hotel</div>
+                        <div class="hotel-distance" data-fr="900m du Haram" data-nl="900m van Haram">900m du Haram</div>
+                    </div>
+
+                    <h4 data-fr="🕊️ Hôtels à Médine" data-nl="🕊️ Hotels in Medina">🕊️ Hôtels à Médine</h4>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Taiba Arac Hotel</div>
+                        <div class="hotel-distance" data-fr="600m de la Mosquée" data-nl="600m van de Moskee">600m de la Mosquée</div>
+                    </div>
+                </div>
+
+                <button class="btn-choose" data-fr="Choisir cette formule" data-nl="Kies deze formule">Choisir cette formule</button>
+            </div>
+
+            <div class="pricing-card vip">
+                <span class="pricing-badge" data-fr="VIP" data-nl="VIP">VIP ⭐</span>
+                <h3 data-fr="Formule Premium" data-nl="Premium Formule">Formule Premium</h3>
+                <div class="pricing-price">1500€</div>
+                <ul class="pricing-features">
+                    <li data-fr="Vol aller-retour inclus" data-nl="Retourvlucht inbegrepen">Vol aller-retour inclus</li>
+                    <li data-fr="15 jours / 14 nuits" data-nl="15 dagen / 14 nachten">15 jours / 14 nuits</li>
+                    <li data-fr="Transport privé VIP" data-nl="VIP privévervoer">Transport privé VIP</li>
+                    <li data-fr="Guide personnel dédié" data-nl="Toegewijde persoonlijke gids">Guide personnel dédié</li>
+                    <li data-fr="Pension complète + collations" data-nl="Volpension + snacks">Pension complète + collations</li>
+                    <li data-fr="Chambre avec vue sur le Haram" data-nl="Kamer met uitzicht op Haram">Chambre avec vue sur le Haram</li>
+                </ul>
+
+                <div class="hotel-section">
+                    <h4 data-fr="🕌 Hôtels à La Mecque" data-nl="🕌 Hotels in Mekka">🕌 Hôtels à La Mecque</h4>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Swissotel Makkah ⭐⭐⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="Vue directe sur le Haram - 200m" data-nl="Direct zicht op Haram - 200m">Vue directe sur le Haram - 200m</div>
+                    </div>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Pullman Zamzam Makkah</div>
+                        <div class="hotel-distance" data-fr="150m du Haram" data-nl="150m van Haram">150m du Haram</div>
+                    </div>
+
+                    <h4 data-fr="🕊️ Hôtels à Médine" data-nl="🕊️ Hotels in Medina">🕊️ Hôtels à Médine</h4>
+                    <div class="hotel-option">
+                        <div class="hotel-name">Oberoi Madina ⭐⭐⭐⭐⭐</div>
+                        <div class="hotel-distance" data-fr="Vue sur la Mosquée - 100m" data-nl="Zicht op Moskee - 100m">Vue sur la Mosquée - 100m</div>
+                    </div>
+                </div>
+
+                <button class="btn-choose" data-fr="Choisir cette formule" data-nl="Kies deze formule">Choisir cette formule</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="rites" class="steps-section">
+        <h2 class="section-title" data-fr="Les 4 Piliers de Votre Voyage" data-nl="De 4 Pijlers van Uw Reis">Les 4 Piliers de Votre Voyage</h2>
+        <div class="cards-container">
+            <div class="card">
+                <span class="card-number">01</span>
+                <h3 data-fr="L'Ihram" data-nl="De Ihram">L'Ihram</h3>
+                <p data-fr="L'entrée en état de sacralisation. L'intention (Niyyah), les vêtements, et les interdits à respecter." 
+                   data-nl="De intrede in de heilige staat. De intentie (Niyyah), de kleding en de verboden te respecteren.">
+                   L'entrée en état de sacralisation. L'intention (Niyyah), les vêtements, et les interdits à respecter.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">02</span>
+                <h3 data-fr="Le Tawaf" data-nl="De Tawaf">Le Tawaf</h3>
+                <p data-fr="Les 7 circumambulations autour de la Kaaba. Les invocations recommandées et la prière derrière le Maqam Ibrahim." 
+                   data-nl="De 7 omwandelingen rond de Kaaba. De aanbevolen smeekbeden en het gebed achter de Maqam Ibrahim.">
+                   Les 7 circumambulations autour de la Kaaba. Les invocations recommandées et la prière derrière le Maqam Ibrahim.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">03</span>
+                <h3 data-fr="Le Sa'i" data-nl="De Sa'i">Le Sa'i</h3>
+                <p data-fr="La marche rituelle entre les monts Safa et Marwa, commémorant l'effort de Hajar. 7 trajets de dévotion." 
+                   data-nl="De rituele wandeling tussen de bergen Safa en Marwa, ter herdenking van de inspanning van Hajar. 7 reizen van toewijding.">
+                   La marche rituelle entre les monts Safa et Marwa, commémorant l'effort de Hajar. 7 trajets de dévotion.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">04</span>
+                <h3 data-fr="Le Tahallul" data-nl="De Tahallul">Le Tahallul</h3>
+                <p data-fr="La coupe des cheveux (Halq ou Taqsir) qui marque la fin des rites et la sortie de l'état de sacralisation." 
+                   data-nl="Het knippen van het haar (Halq of Taqsir) dat het einde van de riten en het verlaten van de heilige staat markeert.">
+                   La coupe des cheveux (Halq ou Taqsir) qui marque la fin des rites et la sortie de l'état de sacralisation.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h3>✨ Guide Omra Sérénité</h3>
+        <p data-fr="Fait avec intention et soin." data-nl="Gemaakt met intentie en zorg.">Fait avec intention et soin.</p>
+        <p>&copy; 2024 - <span data-fr="Tous droits réservés" data-nl="Alle rechten voorbehouden">Tous droits réservés</span></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Language switcher
+        let currentLang = 'fr';
+
+        function switchLang(lang) {
+            currentLang = lang;
+            
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update all elements with data-fr and data-nl
+            document.querySelectorAll('[data-fr][data-nl]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+        }
+    </script>
+
+</body>
+</html>
