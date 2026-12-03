@@ -55,4 +55,8 @@ Format final : réponse → Sources → Points à vérifier → 1 conseil pour g
 
 
 ## Studio personnel (hors ligne)
-`studio/mon-studio.html` : un seul fichier à ouvrir dans le navigateur (IA, prompts, cours, notes, flashcards, 8 modes d'étude, Pomodoro). Pour lui fournir des cartes : une par ligne, au format `terme ; définition [source]`.
+`studio/mon-studio.html` : un seul fichier à ouvrir dans le navigateur (cours, documents, assistant, flashcards, 8 modes d'étude, Pomodoro, IA, prompts).
+- Chaque cours fonctionne comme un Projet Claude : on y dépose PDF, .pptx, .docx, images, texte (slides, examens passés, corrigés, questions de révision). Fichiers et texte extrait stockés dans IndexedDB, sur l'appareil ; non inclus dans l'export .json.
+- Assistant du cours : API Claude (clé de platform.claude.com, facturée à part de claude.ai), modèle par défaut `claude-opus-5-5`, documents cochés envoyés comme contexte.
+- Cartes importables : une par ligne, `terme ; définition [source]`.
+- **Ne pas modifier `mon-studio.html` à la main** : éditer `studio/src/studio.html`, puis `cd studio/build && npm install && node build.mjs` (intègre pdf.js, JSZip et le SDK Anthropic).

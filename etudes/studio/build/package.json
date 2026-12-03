@@ -1,0 +1,13 @@
+{
+  "name": "studio-build",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0",
+    "jszip": "3.10.1",
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}
