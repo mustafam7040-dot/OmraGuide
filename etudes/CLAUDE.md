@@ -54,3 +54,5 @@ Format final : réponse → Sources → Points à vérifier → 1 conseil pour g
 `site/index.html` (publié en artifact). Les fiches et quiz peuvent y être écrits directement par Claude (base `db`, collection `cours`) : voir `site/README.md`.
 
 
+## Studio personnel (hors ligne)
+`studio/mon-studio.html` : un seul fichier à ouvrir dans le navigateur (IA, prompts, cours, notes, flashcards, 8 modes d'étude, Pomodoro). Pour lui fournir des cartes : une par ligne, au format `terme ; définition [source]`.
