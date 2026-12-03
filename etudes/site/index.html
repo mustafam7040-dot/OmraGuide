@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes cours EPHEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* VOICE: carnet de travail sobre et exact, comme un cahier d'examen bien tenu.
+   IDEA: le tableau d'affichage d'une salle d'examen : compte à rebours + grille de maîtrise.
+   PICTURE: le compte à rebours jaune et la grille de points ●●● de chaque cours.
+   COLOUR and TYPE: blanc, noir, plans béton #d8d8d4, jaune sécurité sur le compte à rebours ; Hanken Grotesk.
+   LAYOUT: titre modeste, compte à rebours + grille en premier écran, puis révisions dues, puis cours par bloc. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5d5d59,#a6a6a0);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#bdbdb8,#3d3d3a);--card:light-dark(#f3f3f1,#222220);--yel:#ffe600;--ok:light-dark(#2f7d32,#7cc47f);--mid:light-dark(#b58900,#e3c04a);--bad:light-dark(#b3261e,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+header.top a.home{font-weight:700;color:inherit;text-decoration:none;font-size:18px}
+.status{font-size:13px;color:var(--mute)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;margin:18px 0 6px}
+p.lead{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.count{background:var(--yel);color:#111;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.count b{font-size:clamp(84px,13vw,150px);line-height:.9;letter-spacing:-.04em}
+.count span{font-size:17px;font-weight:500}
+.grid{background:var(--plane);padding:22px 24px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .pc{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+.bar{height:10px;background:var(--bg);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.tag{font-size:13px;color:var(--mute)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.dots.l1 i:nth-child(1){background:var(--bad);border-color:var(--bad)}
+.dots.l2 i:nth-child(-n+2){background:var(--mid);border-color:var(--mid)}
+.dots.l3 i{background:var(--ok);border-color:var(--ok)}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);padding:14px 16px;color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.item:hover,.item:focus-visible{border-color:var(--ink)}
+.item strong{font-size:17px}
+.group{margin-bottom:30px}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button.ghost{border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+.form{background:var(--card);border:1px solid var(--line);padding:16px;margin:14px 0;max-width:720px}
+.crumb{font-size:14px;margin-bottom:10px}.crumb a{color:var(--mute)}
+.fiche{max-width:72ch}
+.fiche table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+.fiche th,.fiche td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.fiche th{background:var(--plane)}
+.empty{border:1px dashed var(--line);padding:18px;color:var(--mute);max-width:720px}
+.qa{border:1px solid var(--line);padding:16px;max-width:720px;margin:10px 0}
+.qa .q{font-weight:700;font-size:18px;margin-bottom:10px}
+.ans{background:var(--plane);padding:12px;margin-top:10px;white-space:pre-wrap}
+.qrow{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.lvl{display:flex;gap:6px;flex-wrap:wrap}
+.lvl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:13px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.count{min-height:200px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .bar{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="top band" style="padding-block:14px">
+  <a class="home" href="#accueil">Mes cours · EPHEC</a>
+  <span class="status" id="status">Chargement…</span>
+</header>
+<main id="app" class="band"><div class="wrap"><p class="lead">Chargement de tes cours…</p></div></main>
+<script>
+{
+const EXAM = new Date(2027, 0, 5);
+const BLOCS = {bac1:"Bac 1 à rattraper", bac2:"Bac 2", tp:"Travaux pratiques"};
+const app = document.getElementById("app"), statusEl = document.getElementById("status");
+let db = null, cours = [], ui = {};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const parseD = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmt = s => s ? parseD(s).toLocaleDateString("fr-BE", {day:"numeric", month:"short"}) : "jamais";
+const uid = () => Math.random().toString(36).slice(2, 9);
+const slug = s => (s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "cours").slice(0,40);
+const dots = n => `<span class="dots l${n||0}" aria-label="maîtrise ${n||0} sur 3"><i></i><i></i><i></i></span>`;
+const NEXT = {1:1, 2:7, 3:21};
+const due = s => !s.revu ? (s.fiche || (s.questions||[]).length) ? today() : null : addDays(s.revu, NEXT[s.niveau] || 1);
+const pct = c => { const ss = c.sections || []; if (!ss.length) return 0; return Math.round(ss.reduce((a, s) => a + (s.niveau||0), 0) / (ss.length*3) * 100); };
+
+/* ---------- stockage : base db (persistante, lisible par Claude) ou repli localStorage ---------- */
+const local = {
+  load(){ try { return JSON.parse(localStorage.getItem("ephec-cours") || "[]"); } catch { return []; } },
+  save(){ try { localStorage.setItem("ephec-cours", JSON.stringify(cours)); } catch {} }
+};
+const writing = {};
+async function save(c){
+  c.maj = today();
+  if (!db){ local.save(); render(); return; }
+  render();
+  const body = JSON.parse(JSON.stringify(c)); delete body.id;
+  writing[c.id] = (writing[c.id] || Promise.resolve()).then(() => db.collection("cours").doc(c.id).set(body)).catch(e => { statusEl.textContent = "Échec d'enregistrement (" + (e && e.code || "erreur") + ")"; });
+  await writing[c.id];
+}
+async function remove(c){
+  cours = cours.filter(x => x !== c);
+  if (db) { try { await db.collection("cours").doc(c.id).delete(); } catch (e) { statusEl.textContent = "Suppression impossible"; } }
+  else local.save();
+  location.hash = "accueil"; render();
+}
+const sorted = () => [...cours].sort((a,b) => (a.priorite||9)-(b.priorite||9) || a.nom.localeCompare(b.nom));
+
+/* ---------- mini-markdown pour les fiches ---------- */
+function md(src){
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+  const lines = String(src||"").split("\n"); let out = "", i = 0;
+  while (i < lines.length){
+    const l = lines[i];
+    if (/^\s*\|/.test(l)){
+      const rows = []; while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g,"").split("|").map(x => x.trim());
+      const body = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r));
+      out += `<div class="scroll"><table><thead><tr>${cells(body[0]).map(c=>`<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r=>`<tr>${cells(r).map(c=>`<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      continue;
+    }
+    if (/^\s*[-*] /.test(l)){
+      out += "<ul>"; while (i < lines.length && /^\s*[-*] /.test(lines[i])) out += `<li>${inl(lines[i++].replace(/^\s*[-*] /,""))}</li>`; out += "</ul>"; continue;
+    }
+    const h = l.match(/^(#{1,3}) (.*)/);
+    if (h) out += `<h3>${inl(h[2])}</h3>`; else if (l.trim()) out += `<p>${inl(l)}</p>`;
+    i++;
+  }
+  return out;
+}
+
+/* ---------- vues ---------- */
+function vAccueil(){
+  const days = Math.max(0, Math.round((EXAM - parseD(today())) / 864e5));
+  const t = today();
+  const dues = [];
+  for (const c of cours) for (const s of c.sections||[]) { const d = due(s); if (d && d <= t) dues.push({c, s, d}); }
+  dues.sort((a,b) => (a.c.priorite||9)-(b.c.priorite||9) || (a.s.niveau||0)-(b.s.niveau||0));
+  const groups = Object.keys(BLOCS).map(k => [k, sorted().filter(c => c.bloc === k)]).filter(([,l]) => l.length);
+  const others = sorted().filter(c => !BLOCS[c.bloc]);
+  if (others.length) groups.push(["autre", others]);
+  return `<div class="wrap">
+  <h1>Session de janvier</h1>
+  <p class="lead">Ajoute tes cours, découpe-les en sections, note ta maîtrise après chaque quiz. Les révisions reviennent à J+1, J+7 puis J+21.</p>
+  <div class="hero">
+    <div class="count"><span>Examens à partir du 5 janvier 2027</span><b>${days}</b><span>jour${days>1?"s":""} restant${days>1?"s":""} · ${dues.length} section${dues.length>1?"s":""} à réviser aujourd'hui</span></div>
+    <div class="grid">
+      <h2>Maîtrise par cours</h2>
+      ${cours.length ? sorted().map(c => `<a class="row" href="#c-${esc(c.id)}"><span class="nm">${esc(c.nom)}</span><span class="bar"><i style="width:${pct(c)}%"></i></span><span class="pc">${pct(c)} %</span></a>`).join("") : `<p class="note">Aucun cours pour l'instant.</p>`}
+    </div>
+  </div>
+  <section style="margin-top:36px"><h2>À réviser aujourd'hui</h2>
+  ${dues.length ? `<div class="list">${dues.slice(0,12).map(({c,s}) => `<a class="item" href="#s-${esc(c.id)}-${esc(s.id)}"><span class="tag">${esc(c.nom)}</span><strong>${esc(s.titre)}</strong><span>${dots(s.niveau)} <span class="tag">revu : ${fmt(s.revu)}</span></span></a>`).join("")}</div>` : `<div class="empty">Rien d'urgent. Lance une nouvelle section ou un quiz.</div>`}
+  </section>
+  <section style="margin-top:36px">
+  <div class="acts" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Mes cours</h2><button class="pri" data-a="new-cours">+ Ajouter un cours</button></div>
+  ${ui.newCours ? formCours() : ""}
+  ${groups.map(([k,l]) => `<div class="group"><h3>${esc(BLOCS[k]||"Autres")}</h3><div class="list">${l.map(c => `<a class="item" href="#c-${esc(c.id)}"><strong>${esc(c.nom)}</strong><span class="tag">${(c.sections||[]).length} section${(c.sections||[]).length>1?"s":""} · ${pct(c)} % maîtrisé</span></a>`).join("")}</div></div>`).join("") || `<div class="empty">Commence par ajouter un cours (Droit, Stat-Math, OGF…).</div>`}
+  </section></div>`;
+}
+function formCours(c){
+  return `<form class="form" data-f="cours" data-id="${c?esc(c.id):""}">
+  <label for="fc-nom">Nom du cours</label><input id="fc-nom" name="nom" required value="${c?esc(c.nom):""}" placeholder="Outils de gestion financière">
+  <label for="fc-bloc">Bloc</label><select id="fc-bloc" name="bloc">${Object.entries(BLOCS).map(([k,v]) => `<option value="${k}" ${c&&c.bloc===k?"selected":""}>${v}</option>`).join("")}</select>
+  <label for="fc-prio">Priorité (1 = la plus haute)</label><select id="fc-prio" name="priorite">${[1,2,3,4,5].map(n => `<option ${c&&c.priorite==n?"selected":""}>${n}</option>`).join("")}</select>
+  <div class="acts"><button class="pri">Enregistrer</button><button type="button" class="ghost" data-a="cancel">Annuler</button></div></form>`;
+}
+function formSection(s){
+  return `<form class="form" data-f="section" data-sid="${s?esc(s.id):""}">
+  <label for="fs-t">Titre de la section</label><input id="fs-t" name="titre" required value="${s?esc(s.titre):""}" placeholder="Ch. 3 — Les contrats">
+  <label for="fs-f">Fiche (titres #, listes -, gras **…**, tableaux | a | b |)</label><textarea id="fs-f" name="fiche" rows="12">${s?esc(s.fiche):""}</textarea>
+  <div class="acts"><button class="pri">Enregistrer</button><button type="button" class="ghost" data-a="cancel">Annuler</button></div></form>`;
+}
+function vCours(c){
+  const ss = c.sections || [];
+  return `<div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / ${esc(BLOCS[c.bloc]||"")}</div>
+  <h1>${esc(c.nom)}</h1><p class="lead">${ss.length} section${ss.length>1?"s":""} · ${pct(c)} % maîtrisé · priorité ${esc(c.priorite||"–")}</p>
+  <div class="acts"><button class="pri" data-a="new-section">+ Ajouter une section</button>${ss.some(s=>(s.questions||[]).length)?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#q-${esc(c.id)}">Quiz sur tout le cours</a>`:""}<button class="ghost" data-a="edit-cours">Modifier</button><button class="ghost" data-a="del-cours">${ui.confirmDel?"Confirmer la suppression":"Supprimer le cours"}</button></div>
+  ${ui.editCours ? formCours(c) : ""}${ui.newSection ? formSection() : ""}
+  ${ss.length ? `<div class="list">${ss.map(s => `<a class="item" href="#s-${esc(c.id)}-${esc(s.id)}"><strong>${esc(s.titre)}</strong><span>${dots(s.niveau)} <span class="tag">${(s.questions||[]).length} question${(s.questions||[]).length>1?"s":""} · prochaine révision : ${due(s)?fmt(due(s)):"–"}</span></span></a>`).join("")}</div>` : `<div class="empty">Aucune section. Ajoute un chapitre ou un thème du cours, ou demande à Claude de remplir le cours à partir de tes supports.</div>`}</div>`;
+}
+function vSection(c, s){
+  const qs = s.questions || [];
+  return `<div class="wrap"><div class="crumb"><a href="#accueil">Accueil</a> / <a href="#c-${esc(c.id)}">${esc(c.nom)}</a></div>
+  <h1>${esc(s.titre)}</h1><p class="lead">Revu : ${fmt(s.revu)} · prochaine révision : ${due(s)?fmt(due(s)):"–"}</p>
+  <div class="lvl" role="group" aria-label="Ma maîtrise">${[[1,"Nouveau"],[2,"Fragile"],[3,"Acquis"]].map(([n,l]) => `<button data-a="lvl" data-n="${n}" aria-pressed="${s.niveau===n}">${dots(n)} ${l}</button>`).join("")}</div>
+  <div class="acts">${qs.length?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;background:var(--ink);color:var(--bg)" href="#q-${esc(c.id)}-${esc(s.id)}">Lancer le quiz (${qs.length})</a>`:""}<button class="ghost" data-a="edit-section">Modifier la fiche</button><button class="ghost" data-a="del-section">${ui.confirmDel?"Confirmer la suppression":"Supprimer"}</button></div>
+  ${ui.editSection ? formSection(s) : ""}
+  <h2 style="margin-top:24px">Fiche</h2>
+  ${s.fiche ? `<div class="fiche">${md(s.fiche)}</div>` : `<div class="empty">Fiche vide. Écris-la ou demande à Claude de la générer depuis tes slides.</div>`}
+  <h2 style="margin-top:28px">Questions (${qs.length})</h2>
+  <div style="max-width:720px">${qs.map(q => `<div class="qrow"><span>${esc(q.q)}</span><button class="ghost" data-a="del-q" data-q="${esc(q.id)}" aria-label="Supprimer la question">✕</button></div>`).join("")}</div>
+  <form class="form" data-f="question"><label for="fq-q">Nouvelle question</label><textarea id="fq-q" name="q" rows="2" required></textarea><label for="fq-r">Réponse attendue (+ source : slide, page)</label><textarea id="fq-r" name="r" rows="3" required></textarea><div class="acts"><button class="pri">Ajouter</button></div></form></div>`;
+}
+function vQuiz(c, s){
+  const q = ui.quiz, cur = q.list[q.i];
+  const back = s ? `#s-${esc(c.id)}-${esc(s.id)}` : `#c-${esc(c.id)}`;
+  if (!cur){
+    const sc = Math.round(q.ok / q.list.length * 100);
+    return `<div class="wrap"><div class="crumb"><a href="${back}">Retour</a></div><h1>Score : ${q.ok} / ${q.list.length}</h1>
+    <p class="lead">${sc>=80?"Très bien : niveau relevé.":sc>=50?"Correct, mais à revoir à J+7.":"À retravailler demain (J+1). Relis la fiche et les diapos citées."}</p>
+    ${q.miss.length?`<h2>À revoir</h2>${q.miss.map(m=>`<div class="qa"><div class="q">${esc(m.q)}</div><div class="ans">${esc(m.r)}</div></div>`).join("")}`:""}
+    <div class="acts"><button class="pri" data-a="quiz-restart">Recommencer</button><a class="btn" style="display:inline-flex;align-items:center" href="${back}">Terminer</a></div></div>`;
+  }
+  return `<div class="wrap"><div class="crumb"><a href="${back}">Arrêter le quiz</a></div>
+  <h1>${esc(s ? s.titre : c.nom)}</h1><p class="lead">Question ${q.i+1} sur ${q.list.length} · ${q.ok} juste${q.ok>1?"s":""}${s?"":" · "+esc(cur.sec)}</p>
+  <div class="qa"><div class="q">${esc(cur.q)}</div>
+  <label for="att">Ta réponse (obligatoire avant de voir la correction)</label><textarea id="att" rows="4">${esc(q.att||"")}</textarea>
+  ${q.shown ? `<div class="ans"><strong>Réponse attendue</strong>\n${esc(cur.r)}</div><div class="acts"><button class="pri" data-a="quiz-ok">J'avais juste</button><button data-a="quiz-ko">J'avais faux ou incomplet</button></div>` : `<div class="acts"><button class="pri" data-a="quiz-show" id="show" ${q.att&&q.att.trim()?"":"disabled"}>Voir la réponse</button></div>`}</div></div>`;
+}
+
+/* ---------- routage ---------- */
+function find(){
+  const h = location.hash.slice(1);
+  let m;
+  if ((m = h.match(/^([csq])-(.+)$/))){
+    for (const c of cours){
+      if (m[2] === c.id) return {v:m[1], c};
+      if (m[2].startsWith(c.id + "-")) { const s = (c.sections||[]).find(x => x.id === m[2].slice(c.id.length+1)); if (s) return {v:m[1], c, s}; }
+    }
+  }
+  return {v:"a"};
+}
+function startQuiz(c, s){
+  const src = s ? [s] : (c.sections||[]);
+  const list = src.flatMap(x => (x.questions||[]).map(q => ({...q, sec:x.titre, sid:x.id}))).sort(() => Math.random() - .5);
+  ui.quiz = {key:location.hash, list, i:0, ok:0, miss:[], att:"", shown:false, res:{}};
+}
+function render(){
+  const r = find();
+  if (r.v === "q" && (!ui.quiz || ui.quiz.key !== location.hash)) startQuiz(r.c, r.s);
+  app.innerHTML = r.v === "c" ? vCours(r.c) : r.v === "s" && r.s ? vSection(r.c, r.s) : r.v === "q" ? vQuiz(r.c, r.s) : r.v === "s" ? vCours(r.c) : vAccueil();
+  ui.route = r;
+}
+window.addEventListener("hashchange", () => { ui = {}; render(); scrollTo(0,0); });
+
+/* ---------- actions ---------- */
+app.addEventListener("input", e => {
+  if (e.target.id === "att" && ui.quiz){ ui.quiz.att = e.target.value; const b = document.getElementById("show"); if (b) b.disabled = !e.target.value.trim(); }
+});
+app.addEventListener("click", async e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, {c, s} = ui.route || {};
+  const keep = {};
+  if (a === "new-cours") keep.newCours = true;
+  else if (a === "cancel") {}
+  else if (a === "edit-cours") keep.editCours = true;
+  else if (a === "new-section") keep.newSection = true;
+  else if (a === "edit-section") keep.editSection = true;
+  else if (a === "del-cours") { if (!ui.confirmDel) keep.confirmDel = true; else return remove(c); }
+  else if (a === "del-section") { if (!ui.confirmDel) keep.confirmDel = true; else { c.sections = c.sections.filter(x => x !== s); location.hash = "c-" + c.id; return save(c); } }
+  else if (a === "del-q") { s.questions = s.questions.filter(q => q.id !== b.dataset.q); ui = {}; return save(c); }
+  else if (a === "lvl") { s.niveau = Number(b.dataset.n); s.revu = today(); ui = {}; return save(c); }
+  else if (a === "quiz-show") { ui.quiz.shown = true; render(); return; }
+  else if (a === "quiz-ok" || a === "quiz-ko") {
+    const q = ui.quiz, cur = q.list[q.i];
+    const r = q.res[cur.sid] || (q.res[cur.sid] = {ok:0, n:0});
+    r.n++; if (a === "quiz-ok") { q.ok++; r.ok++; } else q.miss.push(cur);
+    q.i++; q.att = ""; q.shown = false;
+    if (q.i >= q.list.length) {
+      for (const sec of c.sections || []) { const x = q.res[sec.id]; if (!x) continue; const p = x.ok / x.n; sec.niveau = p >= .8 ? Math.min(3, (sec.niveau||1) + 1) : p >= .5 ? 2 : 1; sec.revu = today(); }
+      save(c); return;
+    }
+    render(); document.getElementById("att")?.focus(); return;
+  }
+  else if (a === "quiz-restart") { ui.quiz = null; render(); return; }
+  ui = {route: ui.route, quiz: ui.quiz, ...keep}; render();
+  app.querySelector("form input, form textarea")?.focus();
+});
+app.addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), {c, s} = ui.route || {};
+  if (f.dataset.f === "cours") {
+    if (f.dataset.id) { Object.assign(c, {nom:d.nom.trim(), bloc:d.bloc, priorite:Number(d.priorite)}); ui = {}; return save(c); }
+    let id = slug(d.nom); while (cours.some(x => x.id === id)) id += "-" + uid().slice(0,3);
+    const n = {id, nom:d.nom.trim(), bloc:d.bloc, priorite:Number(d.priorite), sections:[]};
+    cours.push(n); ui = {}; location.hash = "c-" + id; return save(n);
+  }
+  if (f.dataset.f === "section") {
+    if (f.dataset.sid) { Object.assign(s, {titre:d.titre.trim(), fiche:d.fiche}); ui = {}; return save(c); }
+    (c.sections ||= []).push({id:uid(), titre:d.titre.trim(), fiche:d.fiche, niveau:0, revu:null, questions:[]});
+    ui = {}; return save(c);
+  }
+  if (f.dataset.f === "question") {
+    (s.questions ||= []).push({id:uid(), q:d.q.trim(), r:d.r.trim()}); ui = {}; save(c);
+    document.getElementById("fq-q")?.focus();
+  }
+});
+
+/* ---------- démarrage ---------- */
+cours = local.load(); render();
+statusEl.textContent = "Connexion à ta base…";
+const timer = setTimeout(() => { statusEl.textContent = "Base injoignable pour l'instant : données de ce navigateur uniquement"; }, 10000);
+(async () => {
+  try { db = await window.claude?.use?.("db"); } catch { db = null; }
+  if (!db) { clearTimeout(timer); statusEl.textContent = "Mode local : enregistré dans ce navigateur seulement"; return; }
+  db.collection("cours").onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); statusEl.textContent = "Synchronisé · Claude peut lire et remplir tes cours"; }
+    cours = snap.docs.map(d => ({id:d.id, ...JSON.parse(JSON.stringify(d.data()))}));
+    if (ui.quiz) { /* garde le quiz en cours intact */ ui.route = find(); return; }
+    if (!app.querySelector("form textarea:focus, form input:focus")) { ui = {}; render(); }
+  }, err => { clearTimeout(timer); statusEl.textContent = err.code === "revoked" ? "Accès à la base retiré" : "Base indisponible : rechargement nécessaire plus tard"; });
+})();
+}
+</script>
+</body>
+</html>
