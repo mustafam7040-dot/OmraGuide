@@ -52,3 +52,5 @@ Format final : réponse → Sources → Points à vérifier → 1 conseil pour g
 
 ## Site d'études
 `site/index.html` (publié en artifact). Les fiches et quiz peuvent y être écrits directement par Claude (base `db`, collection `cours`) : voir `site/README.md`.
+
+

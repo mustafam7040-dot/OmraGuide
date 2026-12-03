@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio de Mustaf</title>
+<style>
+/* VOICE: carnet de travail personnel, net et sans bruit ; un outil qu'on ouvre tous les jours.
+   IDEA: le tableau d'affichage d'une salle d'examen + une boîte à fiches.
+   PICTURE: le compte à rebours jaune et la carte retournable au centre des modes d'étude.
+   COLOUR and TYPE: blanc, noir, plans béton, jaune sécurité #ffe600 ; police système (fonctionne hors ligne).
+   LAYOUT: barre latérale de navigation, contenu à droite ; sur téléphone, navigation en ruban en haut. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5d5d59,#a6a6a0);--plane:light-dark(#e4e4e0,#2a2a28);--line:light-dark(#c9c9c4,#3d3d3a);--card:light-dark(#f4f4f2,#222220);--yel:#ffe600;--ok:light-dark(#2f7d32,#7cc47f);--mid:light-dark(#a87d00,#e3c04a);--bad:light-dark(#b3261e,#f08a80)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--plane);padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+nav.side .brand{font-weight:700;font-size:18px;padding:4px 10px 14px}
+nav.side a{display:flex;align-items:center;gap:10px;padding:10px 12px;color:inherit;text-decoration:none;font-weight:500;border-radius:2px;min-height:44px}
+nav.side a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.side a:hover:not([aria-current=page]){background:var(--bg)}
+nav.side .sep{height:1px;background:var(--line);margin:10px 0}
+nav.side svg{width:18px;height:18px;flex:none}
+main{padding:clamp(18px,3vw,40px) max(4vw,16px);max-width:1240px;width:100%}
+.topbar{display:flex;gap:10px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.topbar input{flex:1 1 260px}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:28px 0 12px}
+h3{font-size:17px;margin:16px 0 6px}
+.lead{color:var(--mute);margin:0 0 20px;max-width:64ch}
+.note{font-size:13px;color:var(--mute)}
+a{color:inherit}
+button,.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border-radius:2px}
+button.pri,.btn.pri{background:var(--ink);color:var(--bg)}
+button.ghost,.btn.ghost{border-color:var(--line)}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+.count{background:var(--yel);color:#111;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.count b{font-size:clamp(80px,12vw,140px);line-height:.9;letter-spacing:-.04em}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--plane);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:120px}
+.tile b{font-size:clamp(30px,4vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.item{background:var(--card);border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none;border-radius:2px}
+a.item:hover,a.item:focus-visible{border-color:var(--ink)}
+.item strong{font-size:17px}
+.item .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.chip{font-size:13px;padding:2px 8px;background:var(--plane);border-radius:20px;white-space:nowrap}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);grid-auto-columns:14px;justify-content:start;gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:14px;height:14px;background:var(--plane);border-radius:2px}
+.heat i[data-l="1"]{background:light-dark(#fff4a3,#5c5420)}.heat i[data-l="2"]{background:light-dark(#ffe94d,#a39317)}.heat i[data-l="3"]{background:var(--yel)}.heat i[data-l="4"]{background:var(--ink)}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.mode{background:var(--card);border:1px solid var(--line);padding:14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;color:inherit;text-decoration:none}
+.mode:hover{border-color:var(--ink)}
+.mode strong{font-size:16px}.mode span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.stage{max-width:760px;margin:0 auto}
+.flip{perspective:1400px;cursor:pointer;margin:10px 0}
+.flip .in{position:relative;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font-size:clamp(20px,3vw,28px);border:1px solid var(--line);background:var(--card);white-space:pre-wrap;overflow:auto}
+.flip .b{transform:rotateY(180deg);background:var(--plane);font-size:clamp(17px,2.4vw,22px)}
+.prog{height:8px;background:var(--plane);margin:8px 0 16px}.prog i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qbox{border:1px solid var(--line);padding:20px;background:var(--card)}
+.qbox .q{font-size:clamp(19px,2.6vw,24px);font-weight:600;margin-bottom:14px;white-space:pre-wrap}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;justify-content:flex-start;padding:10px 14px;min-height:52px;border-color:var(--line);white-space:normal;line-height:1.35}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
+.opt.badc{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.fb{margin-top:12px;padding:12px;border-left:4px solid var(--line);white-space:pre-wrap}
+.fb.ok{border-color:var(--ok)}.fb.ko{border-color:var(--bad)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.grade button{flex-direction:column;min-height:58px;line-height:1.2}.grade small{font-size:12px;color:var(--mute)}
+.match{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.match button{min-height:96px;white-space:normal;line-height:1.3;padding:10px;font-size:15px;border-color:var(--line)}
+.match button.sel{border-color:var(--ink);background:var(--plane)}
+.match button.done{visibility:hidden}
+.match button.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
+.cloze input{width:auto;min-width:6em;display:inline-block;padding:2px 6px;margin:2px;font-size:15px}
+.cloze input.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}.cloze input.badc{border-color:var(--bad)}
+.notebody{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:16px;max-width:76ch}
+mark{background:var(--yel);color:#111}
+mark.miss{background:color-mix(in srgb,var(--bad) 30%,transparent);color:inherit}
+.timer{font-size:clamp(72px,16vw,160px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1;margin:10px 0}
+.timerbox{background:var(--yel);color:#111;padding:28px;max-width:760px}
+.timerbox button{border-color:#111;background:#fff0;color:#111}.timerbox button.pri{background:#111;color:var(--yel)}
+.timerbox select{background:#fff;color:#111}
+dialog{border:1px solid var(--ink);padding:0;max-width:640px;width:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:20px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;z-index:9;border-radius:2px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.pre{white-space:pre-wrap;font-size:14px;background:var(--card);border:1px solid var(--line);padding:10px;max-height:160px;overflow:auto}
+.rec{width:14px;height:14px;border-radius:50%;background:var(--bad);display:inline-block}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav.side{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:5;gap:4px}nav.side .brand,nav.side .sep{display:none}nav.side a{flex:none;padding:8px 12px}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.count{min-height:180px}.flip .in{min-height:240px}}
+@media(prefers-reduced-motion:reduce){.flip .in,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="side" id="nav" aria-label="Navigation"></nav>
+<main id="app"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* =================== DONNÉES =================== */
+const KEY = "studio-mustaf-v1";
+const EXAM = "2027-01-05";
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const ds = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => ds(new Date());
+const parseD = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return ds(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 864e5);
+const fmtD = s => s ? parseD(s).toLocaleDateString("fr-BE", {day: "numeric", month: "short"}) : "–";
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; let p = Array.from({length: n + 1}, (_, i) => i); for (let i = 1; i <= m; i++){ const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function close(given, expected){ const g = norm(given), e = norm(expected); if (!g) return 0; if (g === e) return 2; const d = lev(g, e); if (d <= Math.max(1, Math.floor(e.length * .2))) return 1; if (e.length > 30 && (e.includes(g) && g.length > e.length * .5)) return 1; return 0; }
+
+const COLORS = ["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#00897b","#6d4c41","#3949ab","#c0ca33","#d81b60","#546e7a"];
+function seed(){
+  const C = (nom, bloc, i) => ({id: uid(), nom, bloc, couleur: COLORS[i % COLORS.length], examen: "", notes: []});
+  const cours = [["Environnement Légal I (Droit)","Bac 1"],["Stat-Math","Bac 1"],["Économie","Bac 1"],["Philosophie","Bac 1"],["OGF — gestion financière","Bac 2"],["EDM — analyse de marché","Bac 2"],["STRAT — commerce international","Bac 2"],["Marketing","Bac 2"],["Management","Bac 2"],["TP SoWood — export kombucha","TP"],["TP2X — Carbodiam","TP"]].map(([n, b], i) => C(n, b, i));
+  const strat = cours[6];
+  strat.notes.push({id: uid(), titre: "Exemple — Incoterms 2020 (à remplacer par tes notes)", texte:
+"Les Incoterms 2020 (ICC) sont **11** règles qui répartissent les **frais**, les **risques** et les **formalités** entre vendeur et acheteur.\n\n7 règles pour tout mode de transport : **EXW**, **FCA**, **CPT**, **CIP**, **DAP**, **DPU**, **DDP**.\n4 règles maritimes : **FAS**, **FOB**, **CFR**, **CIF**.\n\nAvec **CIP**, l'assurance minimale est relevée aux **Clauses A** (tous risques) ; avec **CIF**, elle reste aux **Clauses C**.\n**DPU** remplace l'ancien **DAT** des Incoterms 2010."});
+  const card = (r, v) => ({id: uid(), r, v, ef: 2.5, iv: 0, reps: 0, due: null, lapses: 0, star: false});
+  const deck = {id: uid(), nom: "Exemple — Incoterms 2020", coursId: strat.id, cards: [
+    card("EXW — Ex Works (À l'usine)", "Le vendeur met la marchandise à disposition dans ses locaux, non chargée. L'acheteur supporte presque tous les frais et risques."),
+    card("FCA — Free Carrier (Franco transporteur)", "Le vendeur remet la marchandise, dédouanée à l'export, au transporteur désigné par l'acheteur au lieu convenu."),
+    card("CPT — Carriage Paid To (Port payé jusqu'à)", "Le vendeur paie le transport jusqu'à destination ; le risque passe à l'acheteur dès la remise au premier transporteur."),
+    card("CIP — Carriage and Insurance Paid To", "Comme CPT + le vendeur souscrit l'assurance. En 2020 : couverture minimale Clauses A (tous risques)."),
+    card("DAP — Delivered at Place (Rendu au lieu de destination)", "Livré au lieu de destination, prêt à être déchargé. Dédouanement import et droits à charge de l'acheteur."),
+    card("DPU — Delivered at Place Unloaded", "Livré ET déchargé au lieu de destination. Remplace le DAT des Incoterms 2010."),
+    card("DDP — Delivered Duty Paid (Rendu droits acquittés)", "Le vendeur supporte tout, y compris le dédouanement et les droits à l'import."),
+    card("FAS — Free Alongside Ship (Franco le long du navire)", "Maritime : marchandise placée le long du navire au port d'embarquement."),
+    card("FOB — Free On Board (Franco à bord)", "Maritime : le risque passe à l'acheteur une fois la marchandise à bord du navire au port d'embarquement."),
+    card("CFR — Cost and Freight (Coût et fret)", "Maritime : le vendeur paie le fret jusqu'au port de destination, mais le risque passe à bord au port d'embarquement."),
+    card("CIF — Cost, Insurance and Freight", "Comme CFR + assurance par le vendeur, minimum Clauses C."),
+    card("Combien d'Incoterms 2020 sont réservés au transport maritime ?", "4 : FAS, FOB, CFR, CIF.")
+  ]};
+  const ia = [
+    ["Claude","https://claude.ai","Tuteur socratique, fiches, correction de rédaction, analyse de longs PDF de cours.","tutorat, rédaction"],
+    ["ChatGPT","https://chatgpt.com","Brainstorming, reformulation, exercices chiffrés supplémentaires.","exercices"],
+    ["Gemini","https://gemini.google.com","Recherche liée à Google, résumé de vidéos YouTube.","recherche"],
+    ["Perplexity","https://www.perplexity.ai","Recherche avec sources citées (données marché pour SoWood).","sources, recherche"],
+    ["NotebookLM","https://notebooklm.google.com","Charger les slides d'un cours, poser des questions, générer un podcast audio.","audio, cours"],
+    ["DeepL","https://www.deepl.com","Traduction FR/EN/NL de qualité pour l'export.","traduction"]
+  ].map(([nom, url, usage, tags]) => ({id: uid(), nom, url, usage, tags, fav: nom === "Claude"}));
+  const P = (titre, tags, texte) => ({id: uid(), titre, tags, texte});
+  const prompts = [
+    P("Répondre aux questions de révision du prof", "révision, examen",
+"Voici mes chapitres, les slides de mon professeur et ses questions de révision pour [COURS].\nRéponds à CHAQUE question uniquement avec ces documents (signale clairement si une réponse n'y est pas).\nPour chaque question : 1) la bonne réponse d'abord ; 2) une explication simple ; 3) les termes clés attendus ; 4) la source (chapitre/section, diapo) ; 5) si les slides et le manuel divergent, suis le prof et signale l'écart.\nNe saute aucune question.\nEnsuite : liste les thèmes les plus importants (fréquence dans les questions et les slides), puis crée des questions d'entraînement formulées autrement, SANS les réponses : j'essaie d'abord."),
+    P("Générer des flashcards importables", "flashcards",
+"À partir du support ci-dessous ([COURS], chapitre [X]), crée 25 flashcards au format exact, une par ligne :\nterme ; définition courte (max 25 mots) [source : diapo/page]\nPas de numérotation, pas de texte avant ou après. Priorité aux définitions, distinctions et chiffres que le prof met en avant."),
+    P("Tuteur socratique", "tutorat",
+"Sois mon tuteur pour [COURS], chapitre [X], à partir de mes slides uniquement.\nPose-moi UNE question courte à la fois, juste au-delà de ce que je sais. Ne donne pas la réponse : si je bloque, indique la diapo à relire, puis un indice. Si j'écris « skip », pose une question plus facile.\nCommence par me demander ce que je sais déjà. Termine par un mini-quiz de 5 questions et un score."),
+    P("Fiche de synthèse en tableaux", "fiches",
+"Fais une fiche de synthèse de [COURS], chapitre [X], uniquement à partir du support fourni.\nFormat : définitions courtes, tableaux comparatifs, 1 schéma en texte, moyens mnémotechniques, exemples belges.\nTermine par : les 5 points qui rapportent le plus de points à l'examen + [À VÉRIFIER] pour tout doute."),
+    P("Examen blanc", "examen",
+"Crée un examen blanc de [COURS] dans le style EPHEC (durée [2 h], barème sur 20), à partir de mes supports et des anciens examens joints.\nMélange : définitions, questions de compréhension, cas pratique belge, calcul si le cours en contient.\nNe donne PAS le corrigé : j'envoie mes réponses, puis tu corriges en prof exigeant avec la note et ce qui manquait pour avoir le maximum."),
+    P("Simulation de jury oral (TP SoWood)", "oral, TP",
+"Joue un jury de l'EPHEC pour la défense orale du TP SoWood (export de kombucha belge vers [PAYS]).\nPose-moi une question à la fois, comme un jury exigeant (marché cible, mode d'entrée, Incoterm, prix export, risques, chiffres). Après chaque réponse : note /5, ce qui était faible, une meilleure formulation en 2 phrases."),
+    P("Méthode pour une matière chiffrée", "Stat-Math, OGF, Éco",
+"Explique [NOTION] de [COURS] étape par étape : 1) l'intuition en 2 lignes ; 2) la formule avec chaque terme expliqué ; 3) un exemple résolu (contexte belge) ; 4) un exercice pour moi SANS solution. J'envoie ma réponse et tu corriges en expliquant mon erreur.")
+  ];
+  return {cours, decks: [deck], ia, prompts, log: {}, prefs: {rate: 1, voice: "", pomo: 25, pause: 5, newPerDay: 20}, best: {}};
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast("Sauvegarde impossible dans ce navigateur : exporte une copie."); } }, 200); };
+save();
+const logAct = (k, n = 1) => { const t = today(); const l = S.log[t] ||= {min: 0, cards: 0}; l[k] = (l[k] || 0) + n; save(); };
+const byId = (arr, id) => arr.find(x => x.id === id);
+const course = id => byId(S.cours, id);
+const deck = id => byId(S.decks, id);
+const allCards = () => S.decks.flatMap(d => d.cards.map(c => ({...c, _d: d})));
+const isDue = c => c.due && c.due <= today();
+const isNew = c => !c.due;
+const mastered = c => c.iv >= 21;
+
+/* =================== OUTILS UI =================== */
+const app = document.getElementById("app"), nav = document.getElementById("nav"), dlg = document.getElementById("dlg"), toastEl = document.getElementById("toast");
+function toast(m){ toastEl.textContent = m; toastEl.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 2200); }
+async function copy(t){ try { await navigator.clipboard.writeText(t); toast("Copié"); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); toast("Copié"); } catch { toast("Copie impossible : sélectionne le texte"); } a.remove(); } }
+function openDlg(html, onSubmit){
+  dlg.innerHTML = `<form method="dialog">${html}<div class="acts"><button class="pri" value="ok">Enregistrer</button><button type="button" class="ghost" data-close>Annuler</button></div></form>`;
+  const f = dlg.querySelector("form");
+  f.onsubmit = e => { e.preventDefault(); const r = onSubmit(Object.fromEntries(new FormData(f)), f); if (r !== false) { dlg.close(); save(); render(); } };
+  dlg.querySelector("[data-close]").onclick = () => dlg.close();
+  dlg.showModal(); f.querySelector("input,textarea,select")?.focus();
+}
+const courseOpts = sel => `<option value="">— aucun —</option>` + S.cours.map(c => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.nom)}</option>`).join("");
+function download(name, text){ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "application/json"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+/* Voix (synthèse vocale du navigateur) */
+const TTS = "speechSynthesis" in window;
+let voices = [];
+const loadVoices = () => { if (TTS) voices = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)).concat(speechSynthesis.getVoices().filter(v => !/^fr/i.test(v.lang))); };
+if (TTS) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text, done){
+  if (!TTS) { toast("Synthèse vocale indisponible dans ce navigateur"); done && done(); return; }
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\[[^\]]*\]/g, ""));
+  const v = voices.find(v => v.name === S.prefs.voice) || voices.find(v => /fr-BE/i.test(v.lang)) || voices.find(v => /^fr/i.test(v.lang));
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "fr-FR";
+  u.rate = S.prefs.rate || 1;
+  u.onend = () => done && done(); u.onerror = () => done && done();
+  speechSynthesis.speak(u);
+}
+function beep(){ try { const a = new (window.AudioContext || window.webkitAudioContext)(); const o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); setTimeout(() => { o.frequency.value = 660; }, 220); setTimeout(() => { o.stop(); a.close(); }, 500); } catch {} }
+
+/* Répétition espacée (SM-2 simplifié) */
+function schedule(c, q){ // q : 0 à revoir, 3 difficile, 4 bien, 5 facile
+  const p = {...c};
+  if (q < 3) { p.reps = 0; p.iv = 0; p.lapses = (p.lapses || 0) + 1; p.due = today(); }
+  else {
+    p.reps = (p.reps || 0) + 1;
+    p.iv = p.reps === 1 ? (q === 5 ? 3 : 1) : p.reps === 2 ? (q === 3 ? 3 : q === 5 ? 8 : 6) : Math.max(p.iv + 1, Math.round(p.iv * p.ef * (q === 3 ? .7 : q === 5 ? 1.3 : 1)));
+    p.ef = Math.max(1.3, p.ef + .1 - (5 - q) * (.08 + (5 - q) * .02));
+    p.due = addDays(today(), p.iv);
+  }
+  return p;
+}
+const ivLabel = n => n === 0 ? "aujourd'hui" : n === 1 ? "1 j" : n < 30 ? n + " j" : Math.round(n / 30) + " mois";
+
+/* =================== NAVIGATION =================== */
+const I = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-4a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/>',
+  cards: '<rect x="3" y="6" width="14" height="14" rx="1"/><path d="M7 3h13a1 1 0 0 1 1 1v13"/>',
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  bot: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 14h.01M15 14h.01"/>',
+  text: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',
+  save: '<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/>'
+};
+const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const NAV = [["accueil","Accueil","home"],["cours","Cours & notes","book"],["paquets","Flashcards","cards"],["etudier","Étudier","bolt"],null,["ia","Mes IA","bot"],["prompts","Prompts","text"],["minuteur","Minuteur","clock"],["sauvegarde","Sauvegarde","save"]];
+function drawNav(cur){
+  nav.innerHTML = `<div class="brand">Studio de Mustaf</div>` + NAV.map(n => n ? `<a href="#${n[0]}" ${cur === n[0] ? 'aria-current="page"' : ""}>${ico(n[2])}${n[1]}</a>` : `<div class="sep"></div>`).join("");
+}
+let st = {}; // état de la vue en cours
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)) || "accueil";
+  const [v, ...rest] = h.split("-");
+  return {v, a: rest[0], b: rest[1]};
+}
+function render(){
+  const r = route();
+  const top = {accueil:"accueil",cours:"cours",note:"cours",trous:"cours",blurt:"cours",paquets:"paquets",paquet:"paquets",mode:"etudier",etudier:"etudier",ia:"ia",prompts:"prompts",minuteur:"minuteur",sauvegarde:"sauvegarde",recherche:""}[r.v] ?? "accueil";
+  drawNav(top);
+  const V = {accueil: vHome, cours: r.a ? () => vCourse(r.a) : vCourses, note: () => vNote(r.a), trous: () => vCloze(r.a), blurt: () => vBlurt(r.a), paquets: vDecks, paquet: () => vDeck(r.a), etudier: vStudy, mode: () => vMode(r.a, r.b), ia: vIA, prompts: vPrompts, minuteur: vTimer, sauvegarde: vBackup, recherche: vSearch}[r.v] || vHome;
+  app.innerHTML = `<div class="topbar"><input type="search" id="q" placeholder="Rechercher dans cartes, notes, prompts, IA…" value="${esc(st.q || "")}" aria-label="Rechercher"></div>` + V();
+  after && after(); after = null;
+}
+let after = null;
+window.addEventListener("hashchange", () => { if (TTS) speechSynthesis.cancel(); stopRec(); clearInterval(st.tick); st = {q: st.q}; render(); scrollTo(0, 0); if (route().v === "recherche") { const q = document.getElementById("q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } });
+
+/* =================== ACCUEIL =================== */
+function streak(){ let n = 0, d = today(); const act = x => S.log[x] && (S.log[x].cards || S.log[x].min); if (!act(d)) d = addDays(d, -1); while (act(d)) { n++; d = addDays(d, -1); } return n; }
+function heat(){
+  const end = today();
+  let h = "", d = addDays(end, -((parseD(end).getDay() + 6) % 7) - 7 * 16);
+  while (d <= end) { const l = S.log[d] || {}; const sc = (l.cards || 0) + (l.min || 0); const lv = sc === 0 ? 0 : sc < 15 ? 1 : sc < 40 ? 2 : sc < 90 ? 3 : 4; h += `<i data-l="${lv}" title="${fmtD(d)} : ${l.cards || 0} cartes, ${l.min || 0} min"></i>`; d = addDays(d, 1); }
+  return h;
+}
+function vHome(){
+  const days = Math.max(0, diffDays(today(), EXAM));
+  const cards = allCards(), due = cards.filter(isDue).length, nw = cards.filter(isNew).length;
+  const l = S.log[today()] || {};
+  const exams = S.cours.filter(c => c.examen && c.examen >= today()).sort((a, b) => a.examen.localeCompare(b.examen));
+  return `<h1>Bonjour Mustaf</h1><p class="lead">Ton espace personnel : cours, flashcards, IA et prompts au même endroit. Tout reste dans ce navigateur ; exporte une copie de temps en temps.</p>
+  <div class="hero">
+    <div class="count"><span>Session de janvier · 5 janvier 2027</span><b>${days}</b><span>jour${days > 1 ? "s" : ""} avant les examens</span></div>
+    <div class="tiles">
+      <a class="tile" href="#mode-srs-tout" style="color:inherit;text-decoration:none"><span>Cartes à réviser</span><b>${due}</b><span class="note">+ ${Math.min(nw, S.prefs.newPerDay)} nouvelles disponibles</span></a>
+      <div class="tile"><span>Série</span><b>${streak()}</b><span class="note">jour${streak() > 1 ? "s" : ""} d'affilée</span></div>
+      <div class="tile"><span>Aujourd'hui</span><b>${l.min || 0}<small style="font-size:18px"> min</small></b><span class="note">${l.cards || 0} cartes travaillées</span></div>
+      <div class="tile"><span>Cartes maîtrisées</span><b>${cards.filter(mastered).length}</b><span class="note">sur ${cards.length} (intervalle ≥ 21 j)</span></div>
+    </div>
+  </div>
+  <div class="acts"><a class="btn pri" href="#mode-srs-tout">Réviser les cartes dues</a><a class="btn" href="#minuteur">Lancer un Pomodoro</a><a class="btn ghost" href="#etudier">Choisir un mode</a></div>
+  <h2>Activité (17 semaines)</h2><div class="heat" aria-label="Calendrier d'activité">${heat()}</div>
+  <h2>Prochains examens</h2>
+  ${exams.length ? `<div class="scroll"><table><thead><tr><th>Cours</th><th>Date</th><th style="text-align:right">J-</th></tr></thead><tbody>${exams.map(c => `<tr><td><span class="sw" style="background:${esc(c.couleur)}"></span><a href="#cours-${c.id}">${esc(c.nom)}</a></td><td>${fmtD(c.examen)}</td><td style="text-align:right">${diffDays(today(), c.examen)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">Ajoute la date d'examen dans chaque cours pour voir le compte à rebours ici.</p>`}`;
+}
+
+/* =================== COURS & NOTES =================== */
+function vCourses(){
+  const blocs = [...new Set(S.cours.map(c => c.bloc || "Autres"))];
+  return `<h1>Cours & notes</h1><p class="lead">Un cours regroupe tes notes et tes paquets de flashcards. Les notes servent aussi aux textes à trous et à l'exercice « tout écrire de mémoire ».</p>
+  <div class="acts"><button class="pri" data-a="add-course">+ Ajouter un cours</button></div>
+  ${blocs.map(b => `<h2>${esc(b)}</h2><div class="grid">${S.cours.filter(c => (c.bloc || "Autres") === b).map(c => { const ds_ = S.decks.filter(d => d.coursId === c.id); const n = ds_.reduce((a, d) => a + d.cards.length, 0); return `<a class="item" href="#cours-${c.id}" style="border-top:4px solid ${esc(c.couleur)}"><strong>${esc(c.nom)}</strong><span class="note">${c.notes.length} note${c.notes.length > 1 ? "s" : ""} · ${n} carte${n > 1 ? "s" : ""}${c.examen ? " · examen " + fmtD(c.examen) : ""}</span></a>`; }).join("")}</div>`).join("")}`;
+}
+function courseForm(c = {}){
+  return `<h2 style="margin-top:0">${c.id ? "Modifier" : "Nouveau"} cours</h2>
+  <label for="c1">Nom</label><input id="c1" name="nom" required value="${esc(c.nom || "")}">
+  <label for="c2">Bloc / catégorie</label><input id="c2" name="bloc" list="blocs" value="${esc(c.bloc || "Bac 2")}"><datalist id="blocs"><option>Bac 1</option><option>Bac 2</option><option>TP</option><option>Perso</option></datalist>
+  <label for="c3">Date d'examen</label><input id="c3" type="date" name="examen" value="${esc(c.examen || "")}">
+  <label for="c4">Couleur</label><input id="c4" type="color" name="couleur" value="${esc(c.couleur || COLORS[S.cours.length % COLORS.length])}" style="height:44px;padding:4px">`;
+}
+function vCourse(id){
+  const c = course(id); if (!c) return `<h1>Cours introuvable</h1><a href="#cours">Retour</a>`;
+  const decks = S.decks.filter(d => d.coursId === c.id);
+  return `<p class="note"><a href="#cours">Cours</a> / ${esc(c.bloc)}</p><h1><span class="sw" style="background:${esc(c.couleur)};width:18px;height:18px"></span>${esc(c.nom)}</h1>
+  <p class="lead">${c.examen ? `Examen le ${fmtD(c.examen)} (J-${diffDays(today(), c.examen)})` : "Pas encore de date d'examen."}</p>
+  <div class="acts"><button class="pri" data-a="add-note" data-id="${c.id}">+ Note</button><button data-a="add-deck" data-id="${c.id}">+ Paquet de cartes</button><button class="ghost" data-a="edit-course" data-id="${c.id}">Modifier</button><button class="ghost" data-a="del-course" data-id="${c.id}">Supprimer</button></div>
+  <h2>Notes</h2>${c.notes.length ? `<div class="grid">${c.notes.map(n => `<a class="item" href="#note-${n.id}"><strong>${esc(n.titre)}</strong><span class="note">${esc(n.texte.slice(0, 110))}${n.texte.length > 110 ? "…" : ""}</span></a>`).join("")}</div>` : `<p class="note">Aucune note. Colle ici une synthèse, un résumé de chapitre ou une fiche générée par une IA.</p>`}
+  <h2>Paquets de flashcards</h2>${decks.length ? `<div class="grid">${decks.map(deckItem).join("")}</div>` : `<p class="note">Aucun paquet pour ce cours.</p>`}`;
+}
+const findNote = id => { for (const c of S.cours) { const n = c.notes.find(n => n.id === id); if (n) return {c, n}; } return {}; };
+function fmtNote(t){ return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\{\{(.+?)\}\}/g, "<strong>$1</strong>"); }
+function vNote(id){
+  const {c, n} = findNote(id); if (!n) return `<h1>Note introuvable</h1>`;
+  return `<p class="note"><a href="#cours">Cours</a> / <a href="#cours-${c.id}">${esc(c.nom)}</a></p><h1>${esc(n.titre)}</h1>
+  <div class="acts"><a class="btn pri" href="#trous-${n.id}">Texte à trous</a><a class="btn pri" href="#blurt-${n.id}">Tout écrire de mémoire</a><button data-a="speak-note" data-id="${n.id}">Écouter</button><button data-a="note-cards" data-id="${n.id}">Créer des cartes</button><button class="ghost" data-a="edit-note" data-id="${n.id}">Modifier</button><button class="ghost" data-a="del-note" data-id="${n.id}">Supprimer</button></div>
+  <div class="notebody">${fmtNote(n.texte)}</div>
+  <p class="note">Astuce : mets les mots-clés en **gras** ou entre {{accolades}} pour qu'ils deviennent des trous. Les lignes « terme : définition » deviennent des cartes.</p>`;
+}
+function noteForm(n = {}){
+  return `<h2 style="margin-top:0">${n.id ? "Modifier la" : "Nouvelle"} note</h2><label for="n1">Titre</label><input id="n1" name="titre" required value="${esc(n.titre || "")}">
+  <label for="n2">Contenu (mots-clés en **gras** ou {{ainsi}})</label><textarea id="n2" name="texte" rows="14" required>${esc(n.texte || "")}</textarea>`;
+}
+function vCloze(id){
+  const {c, n} = findNote(id); if (!n) return `<h1>Note introuvable</h1>`;
+  let k = 0; const ans = [];
+  const body = esc(n.texte).replace(/\*\*(.+?)\*\*|\{\{(.+?)\}\}/g, (_, a, b) => { const w = (a || b); ans.push(w); return `<input data-k="${k}" aria-label="Trou ${++k}" size="${Math.max(6, w.length)}" autocomplete="off">`; });
+  st.cloze = ans;
+  return `<p class="note"><a href="#note-${n.id}">${esc(n.titre)}</a></p><h1>Texte à trous</h1><p class="lead">${ans.length ? `${ans.length} trou${ans.length > 1 ? "s" : ""} à compléter. Les accents et majuscules ne comptent pas.` : "Aucun mot-clé dans cette note : mets-en en **gras** ou entre {{accolades}}."}</p>
+  <div class="notebody cloze">${body}</div><div class="acts"><button class="pri" data-a="cloze-check">Vérifier</button><button class="ghost" data-a="cloze-show">Montrer les réponses</button></div><div id="clozeRes"></div>`;
+}
+const STOP = new Set("avec dans pour entre leurs leur cette celui celle ceux sont mais plus moins comme aussi alors donc ainsi faire fait être avoir tout tous toute toutes autre autres chaque depuis encore elles nous vous très bien sans sous selon lors dont quand quel quelle quels quelles parce votre notre".split(" "));
+function keywords(t){ const out = new Map(); for (const w of t.split(/[^\p{L}\p{N}]+/u)) { const n = norm(w); if (n.length >= 5 && !STOP.has(n) && !out.has(n)) out.set(n, w); } return out; }
+function vBlurt(id){
+  const {n} = findNote(id); if (!n) return `<h1>Note introuvable</h1>`;
+  if (st.blurtRes) return st.blurtRes;
+  return `<p class="note"><a href="#note-${n.id}">${esc(n.titre)}</a></p><h1>Tout écrire de mémoire</h1>
+  <p class="lead">Technique du « blurting » : sans regarder la note, écris tout ce dont tu te souviens (idées, termes, chiffres, exemples). Puis compare : les mots-clés oubliés sont surlignés.</p>
+  <label for="blurt">Ce que je sais sur « ${esc(n.titre)} »</label><textarea id="blurt" rows="12"></textarea>
+  <div class="acts"><button class="pri" data-a="blurt-check" data-id="${n.id}">Comparer avec la note</button></div>`;
+}
+
+/* =================== FLASHCARDS =================== */
+function deckItem(d){
+  const c = course(d.coursId), due = d.cards.filter(isDue).length, nw = d.cards.filter(isNew).length;
+  return `<a class="item" href="#paquet-${d.id}" ${c ? `style="border-top:4px solid ${esc(c.couleur)}"` : ""}><strong>${esc(d.nom)}</strong><span class="note">${c ? esc(c.nom) : "Sans cours"}</span><span class="row"><span class="chip">${d.cards.length} cartes</span>${due ? `<span class="chip" style="background:var(--yel);color:#111">${due} à revoir</span>` : ""}${nw ? `<span class="chip">${nw} nouvelles</span>` : ""}</span></a>`;
+}
+function vDecks(){
+  return `<h1>Flashcards</h1><p class="lead">Crée tes paquets à la main ou colle des cartes générées par une IA (prompt « Générer des flashcards importables »).</p>
+  <div class="acts"><button class="pri" data-a="add-deck">+ Nouveau paquet</button><a class="btn" href="#mode-srs-tout">Révision espacée : tout</a></div>
+  ${S.decks.length ? `<div class="grid">${S.decks.map(deckItem).join("")}</div>` : `<p class="note">Aucun paquet.</p>`}`;
+}
+const MODES = [
+  ["cartes","Cartes","Retourne les cartes, marque les difficiles"],
+  ["srs","Révision espacée","Algorithme type Anki : revoir au bon moment"],
+  ["apprendre","Apprendre","QCM puis réponse écrite jusqu'à maîtrise"],
+  ["test","Test","Examen blanc noté : QCM, vrai/faux, écrit"],
+  ["associer","Associer","Jeu chronométré : relier termes et définitions"],
+  ["ecoute","Écoute","Mode podcast : la voix lit recto puis verso"],
+  ["dictee","Dictée","Écoute la question, tape la réponse"],
+  ["oral","Oral","Explique à voix haute, enregistre-toi, compare"]
+];
+function vDeck(id){
+  const d = deck(id); if (!d) return `<h1>Paquet introuvable</h1>`;
+  const c = course(d.coursId);
+  return `<p class="note"><a href="#paquets">Flashcards</a>${c ? ` / <a href="#cours-${c.id}">${esc(c.nom)}</a>` : ""}</p><h1>${esc(d.nom)}</h1>
+  <p class="lead">${d.cards.length} cartes · ${d.cards.filter(isDue).length} à revoir · ${d.cards.filter(mastered).length} maîtrisées · ${d.cards.filter(x => x.star).length} marquées difficiles</p>
+  <div class="modes">${MODES.map(([k, t, s]) => `<a class="mode" href="#mode-${k}-${d.id}"><strong>${t}</strong><span>${s}</span></a>`).join("")}</div>
+  <div class="acts"><button class="pri" data-a="add-card" data-id="${d.id}">+ Carte</button><button data-a="import" data-id="${d.id}">Importer en masse</button><button class="ghost" data-a="edit-deck" data-id="${d.id}">Modifier le paquet</button><button class="ghost" data-a="del-deck" data-id="${d.id}">Supprimer</button></div>
+  <div class="scroll"><table><thead><tr><th style="width:4%">★</th><th>Recto</th><th>Verso</th><th>Prochaine</th><th></th></tr></thead><tbody>
+  ${d.cards.map(k => `<tr><td><button class="sm ghost" data-a="star" data-d="${d.id}" data-id="${k.id}" aria-label="Marquer difficile" aria-pressed="${!!k.star}">${k.star ? "★" : "☆"}</button></td><td>${esc(k.r)}</td><td>${esc(k.v)}</td><td style="white-space:nowrap">${k.due ? fmtD(k.due) : "nouvelle"}</td><td style="white-space:nowrap"><button class="sm ghost" data-a="edit-card" data-d="${d.id}" data-id="${k.id}">Modifier</button> <button class="sm ghost" data-a="del-card" data-d="${d.id}" data-id="${k.id}" aria-label="Supprimer">✕</button></td></tr>`).join("") || `<tr><td colspan="5" class="note">Aucune carte : ajoute-en ou importe-les.</td></tr>`}
+  </tbody></table></div>`;
+}
+const newCard = (r, v) => ({id: uid(), r, v, ef: 2.5, iv: 0, reps: 0, due: null, lapses: 0, star: false});
+function parseCards(text, sep){
+  const seps = sep === "auto" ? ["\t", " ; ", ";", " : ", " – ", " - ", ":"] : [sep === "tab" ? "\t" : sep];
+  const out = [];
+  for (let line of text.split(/\r?\n/)) {
+    line = line.replace(/^\s*[-*•]\s*/, "").replace(/\*\*/g, "").trim(); if (!line) continue;
+    for (const s of seps) { const i = line.indexOf(s); if (i > 0) { const r = line.slice(0, i).trim(), v = line.slice(i + s.length).trim(); if (r && v) { out.push(newCard(r, v)); } break; } }
+  }
+  return out;
+}
+
+/* =================== MODES D'ÉTUDE =================== */
+function vStudy(){
+  const due = allCards().filter(isDue).length;
+  return `<h1>Étudier</h1><p class="lead">Choisis un paquet puis un mode. La révision espacée « tout » mélange les cartes dues de tous tes cours.</p>
+  <div class="acts"><a class="btn pri" href="#mode-srs-tout">Révision espacée : ${due} carte${due > 1 ? "s" : ""} due${due > 1 ? "s" : ""}</a><a class="btn" href="#mode-test-tout">Test sur tous les paquets</a><a class="btn" href="#mode-cartes-etoiles">Seulement mes cartes ★</a></div>
+  <h2>Modes disponibles</h2><div class="modes">${MODES.map(([k, t, s]) => `<div class="mode"><strong>${t}</strong><span>${s}</span></div>`).join("")}<div class="mode"><strong>Texte à trous</strong><span>Depuis une note de cours</span></div><div class="mode"><strong>Tout écrire de mémoire</strong><span>Blurting + mots-clés oubliés</span></div><div class="mode"><strong>Pomodoro</strong><span>25/5 min, minutes comptées par cours</span></div></div>
+  <h2>Paquets</h2><div class="grid">${S.decks.map(deckItem).join("")}</div>`;
+}
+function pool(id){
+  if (id === "tout") return {nom: "Tous les paquets", cards: S.decks.flatMap(d => d.cards.map(c => ({c, d})))};
+  if (id === "etoiles") return {nom: "Cartes marquées ★", cards: S.decks.flatMap(d => d.cards.filter(c => c.star).map(c => ({c, d})))};
+  const d = deck(id); return d ? {nom: d.nom, d, cards: d.cards.map(c => ({c, d}))} : null;
+}
+function upd(ref, patch){ const i = ref.d.cards.findIndex(x => x.id === ref.c.id); if (i >= 0) { ref.d.cards[i] = {...ref.d.cards[i], ...patch}; ref.c = ref.d.cards[i]; } save(); }
+const back = id => id === "tout" || id === "etoiles" ? "#etudier" : "#paquet-" + id;
+const head = (P, id, t) => `<p class="note"><a href="${back(id)}">← ${esc(P.nom)}</a></p><h1>${t}</h1>`;
+const bar = (i, n) => `<div class="prog" role="progressbar" aria-valuenow="${i}" aria-valuemax="${n}"><i style="width:${n ? i / n * 100 : 0}%"></i></div>`;
+function others(ref, list, n){ return shuffle(list.filter(x => x.c.id !== ref.c.id && norm(x.c.v) !== norm(ref.c.v))).slice(0, n).map(x => x.c.v); }
+function vMode(m, id){
+  const P = pool(id); if (!P) return `<h1>Paquet introuvable</h1>`;
+  const name = (MODES.find(x => x[0] === m) || [, m])[1];
+  if (!P.cards.length) return head(P, id, name) + `<p class="lead">Aucune carte ici pour l'instant.</p>`;
+  return `<div class="stage">${head(P, id, name)}${({cartes: mCards, srs: mSrs, apprendre: mLearn, test: mTest, associer: mMatch, ecoute: mListen, dictee: mDictee, oral: mOral}[m] || mCards)(P, id)}</div>`;
+}
+/* Cartes */
+function mCards(P){
+  if (!st.list) { st.list = P.cards; st.i = 0; st.flip = false; st.swap = false; }
+  const ref = st.list[st.i]; if (!ref) { st.i = 0; return mCards(P); }
+  const [f, b] = st.swap ? [ref.c.v, ref.c.r] : [ref.c.r, ref.c.v];
+  return `${bar(st.i + 1, st.list.length)}<p class="note">${st.i + 1} / ${st.list.length} · Espace : retourner · ← → : naviguer</p>
+  <div class="flip ${st.flip ? "on" : ""}" data-a="flip" role="button" tabindex="0" aria-label="Retourner la carte"><div class="in"><div class="f">${esc(f)}</div><div class="b">${esc(b)}</div></div></div>
+  <div class="acts" style="justify-content:space-between"><button data-a="c-prev" aria-label="Précédente">←</button><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-a="c-star">${ref.c.star ? "★ Difficile" : "☆ Marquer"}</button><button class="ghost" data-a="c-say">Écouter</button><button class="ghost" data-a="c-shuffle">Mélanger</button><button class="ghost" data-a="c-swap">Inverser</button></span><button class="pri" data-a="c-next" aria-label="Suivante">→</button></div>`;
+}
+/* Révision espacée */
+function mSrs(P){
+  if (!st.q0) {
+    const due = shuffle(P.cards.filter(x => isDue(x.c)));
+    const nw = P.cards.filter(x => isNew(x.c)).slice(0, S.prefs.newPerDay);
+    st.queue = [...due, ...nw]; st.q0 = st.queue.length; st.done = 0; st.show = false;
+  }
+  const ref = st.queue[0];
+  if (!ref) return `<div class="qbox"><div class="q">Terminé pour aujourd'hui 🎯</div><p>${st.done} carte${st.done > 1 ? "s" : ""} révisée${st.done > 1 ? "s" : ""}. Reviens demain : les cartes reviennent quand tu es sur le point de les oublier.</p></div><div class="acts"><a class="btn pri" href="#accueil">Accueil</a></div>`;
+  const pv = q => ivLabel(schedule(ref.c, q).iv);
+  return `${bar(st.done, st.done + st.queue.length)}<p class="note">${st.queue.length} restante${st.queue.length > 1 ? "s" : ""} · ${isNew(ref.c) ? "nouvelle carte" : "révision"} · ${esc(ref.d.nom)}</p>
+  <div class="qbox"><div class="q">${esc(ref.c.r)}</div>${st.show ? `<div class="fb">${esc(ref.c.v)}</div>
+  <div class="grade"><button data-a="g" data-q="0">À revoir<small>${pv(0)}</small></button><button data-a="g" data-q="3">Difficile<small>${pv(3)}</small></button><button class="pri" data-a="g" data-q="4">Bien<small style="color:inherit">${pv(4)}</small></button><button data-a="g" data-q="5">Facile<small>${pv(5)}</small></button></div><p class="note">Raccourcis : 1 2 3 4</p>` : `<div class="acts"><button class="pri" data-a="srs-show">Afficher la réponse (Espace)</button><button class="ghost" data-a="c-say">Écouter</button></div>`}</div>`;
+}
+/* Apprendre */
+function mLearn(P){
+  if (!st.lp) { st.lp = new Map(P.cards.map(x => [x.c.id, 0])); st.refs = P.cards; st.round = []; }
+  if (st.cur && st.ans !== undefined) return learnQ(P, st.cur);
+  const left = st.refs.filter(x => st.lp.get(x.c.id) < 2);
+  if (!left.length) return `<div class="qbox"><div class="q">Paquet maîtrisé ✔</div><p>Chaque carte a été réussie en QCM puis à l'écrit.</p></div><div class="acts"><button class="pri" data-a="reset">Recommencer</button><a class="btn" href="${back(route().b)}">Retour</a></div>`;
+  if (!st.round.length) st.round = shuffle(left).slice(0, 7);
+  st.cur = st.round[0]; st.ans = undefined;
+  st.qcm = P.cards.length >= 4 && st.lp.get(st.cur.c.id) === 0;
+  if (st.qcm) st.opts = shuffle([st.cur.c.v, ...others(st.cur, P.cards, 3)]);
+  return learnQ(P, st.cur);
+}
+function learnQ(P, ref){
+  const done = [...st.lp.values()].reduce((a, b) => a + b, 0), tot = st.lp.size * 2;
+  const qcm = st.qcm;
+  let body;
+  if (qcm) body = `<div class="opts">${st.opts.map((o, i) => `<button class="opt ${st.ans !== undefined ? (o === ref.c.v ? "good" : i === st.ans ? "badc" : "") : ""}" data-a="l-opt" data-i="${i}" ${st.ans !== undefined ? "disabled" : ""}>${i + 1}. ${esc(o)}</button>`).join("")}</div>`;
+  else body = `<label for="w">Écris la réponse</label><input id="w" autocomplete="off" ${st.ans !== undefined ? "disabled" : ""} value="${esc(st.typed || "")}">${st.ans === undefined ? `<div class="acts"><button class="pri" data-a="l-write">Valider (Entrée)</button><button class="ghost" data-a="l-idk">Je ne sais pas</button></div>` : ""}`;
+  const fb = st.ans === undefined ? "" : `<div class="fb ${st.ok ? "ok" : "ko"}">${st.ok ? (st.ok === 1 ? "Presque : accepté." : "Correct.") : "Réponse attendue :\n" + esc(ref.c.v)}</div><div class="acts"><button class="pri" data-a="l-next">Continuer (Entrée)</button>${!st.ok && !qcm ? `<button class="ghost" data-a="l-override">J'avais juste</button>` : ""}</div>`;
+  return `${bar(done, tot)}<p class="note">Progression ${done}/${tot} · ${qcm ? "QCM" : "réponse écrite"}</p><div class="qbox"><div class="q">${esc(ref.c.r)}</div>${body}${fb}</div>`;
+}
+/* Test */
+function mTest(P, id){
+  if (!st.test) {
+    const n = Math.min(P.cards.length, st.n || 15);
+    if (!st.started) return `<div class="qbox"><label for="tn">Nombre de questions (max ${P.cards.length})</label><input id="tn" type="number" min="1" max="${P.cards.length}" value="${n}">
+    <label>Types de questions</label><div class="acts">${[["qcm","QCM"],["vf","Vrai / faux"],["ecrit","Écrit"]].map(([k, t]) => `<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="tt" value="${k}" checked style="width:auto"> ${t}</label>`).join("")}</div>
+    <div class="acts"><button class="pri" data-a="t-start">Commencer le test</button></div></div>`;
+    return "";
+  }
+  const T = st.test;
+  if (T.i >= T.qs.length) {
+    const sc = T.qs.filter(q => q.ok).length, pc = Math.round(sc / T.qs.length * 100);
+    return `<div class="qbox"><div class="q">${sc} / ${T.qs.length} · ${Math.round(sc / T.qs.length * 20 * 10) / 10}/20</div><p>${pc >= 80 ? "Très bon niveau. Passe à un autre chapitre." : pc >= 50 ? "Réussi de justesse : refais les erreurs demain." : "Pas encore prêt : passe en mode Apprendre sur ce paquet."}</p></div>
+    ${T.qs.some(q => !q.ok) ? `<h2>Mes erreurs (ajoutées aux cartes ★)</h2>${T.qs.filter(q => !q.ok).map(q => `<div class="fb ko"><strong>${esc(q.ref.c.r)}</strong>\n${esc(q.ref.c.v)}${q.given ? `\nMa réponse : ${esc(q.given)}` : ""}</div>`).join("")}` : ""}
+    <div class="acts"><button class="pri" data-a="reset">Nouveau test</button><a class="btn" href="${back(id)}">Retour</a></div>`;
+  }
+  const q = T.qs[T.i], a = q.answered;
+  let body = "";
+  if (q.t === "qcm") body = `<div class="opts">${q.opts.map((o, i) => `<button class="opt ${a ? (o === q.ref.c.v ? "good" : i === q.pick ? "badc" : "") : ""}" data-a="t-opt" data-i="${i}" ${a ? "disabled" : ""}>${i + 1}. ${esc(o)}</button>`).join("")}</div>`;
+  else if (q.t === "vf") body = `<div class="fb">${esc(q.shown)}</div><div class="acts"><button class="${a && q.truth ? "opt good" : ""}" data-a="t-vf" data-v="1" ${a ? "disabled" : ""}>Vrai</button><button class="${a && !q.truth ? "opt good" : ""}" data-a="t-vf" data-v="0" ${a ? "disabled" : ""}>Faux</button></div>`;
+  else body = `<label for="w">Ta réponse</label><input id="w" autocomplete="off" ${a ? "disabled" : ""} value="${esc(q.given || "")}">${a ? "" : `<div class="acts"><button class="pri" data-a="t-write">Valider (Entrée)</button></div>`}`;
+  const fb = a ? `<div class="fb ${q.ok ? "ok" : "ko"}">${q.ok ? "Correct." : "Réponse : " + esc(q.ref.c.v)}</div><div class="acts"><button class="pri" data-a="t-next">Suivante (Entrée)</button>${!q.ok && q.t === "ecrit" ? `<button class="ghost" data-a="t-override">J'avais juste</button>` : ""}</div>` : "";
+  return `${bar(T.i, T.qs.length)}<p class="note">Question ${T.i + 1}/${T.qs.length} · ${{qcm: "QCM", vf: "Vrai ou faux ?", ecrit: "Réponse écrite"}[q.t]}</p><div class="qbox"><div class="q">${esc(q.ref.c.r)}</div>${body}${fb}</div>`;
+}
+function buildTest(P, n, types){
+  const pick = shuffle(P.cards).slice(0, n);
+  return {i: 0, qs: pick.map(ref => {
+    let t = types[Math.floor(Math.random() * types.length)];
+    if ((t === "qcm" || t === "vf") && P.cards.length < 4) t = "ecrit";
+    if (t === "qcm") return {t, ref, opts: shuffle([ref.c.v, ...others(ref, P.cards, 3)])};
+    if (t === "vf") { const truth = Math.random() < .5; return {t, ref, truth, shown: truth ? ref.c.v : others(ref, P.cards, 1)[0]}; }
+    return {t, ref};
+  })};
+}
+/* Associer */
+function mMatch(P, id){
+  if (!st.tiles) {
+    const sel = shuffle(P.cards).slice(0, 6);
+    st.tiles = shuffle(sel.flatMap(x => [{k: x.c.id, t: x.c.r}, {k: x.c.id, t: x.c.v}])); st.done = new Set(); st.sel = null; st.t0 = Date.now(); st.err = 0; st.pen = 0;
+  }
+  if (st.done.size === st.tiles.length / 2) {
+    const t = ((Date.now() - st.t0) / 1000 + st.pen).toFixed(1), key = id, best = S.best[key];
+    if (!st.saved) { st.saved = true; if (!best || +t < best) { S.best[key] = +t; save(); } logAct("cards", st.tiles.length / 2); }
+    return `<div class="qbox"><div class="q">${t} s</div><p>${st.err} erreur${st.err > 1 ? "s" : ""} (+1 s chacune). Record : ${S.best[key]} s${!best || +t < best ? " — nouveau record !" : ""}</p></div><div class="acts"><button class="pri" data-a="reset">Rejouer</button></div>`;
+  }
+  return `<p class="note">Clique un terme puis sa définition. Chaque erreur ajoute 1 seconde. <span id="chrono"></span></p><div class="match">${st.tiles.map((x, i) => `<button data-a="m" data-i="${i}" class="${st.done.has(x.k) ? "done" : ""} ${st.sel === i ? "sel" : ""} ${st.bad && st.bad.includes(i) ? "err" : ""}">${esc(x.t)}</button>`).join("")}</div>`;
+}
+/* Écoute */
+function mListen(P){
+  if (!st.list) { st.list = shuffle(P.cards); st.i = 0; st.play = false; st.pause = st.pause || 3; }
+  const ref = st.list[st.i] || st.list[0];
+  return `<p class="lead">Mode podcast : la voix lit le recto, laisse ${st.pause} s pour répondre dans ta tête, puis lit le verso. Idéal dans les transports.</p>
+  ${TTS ? "" : `<p class="fb ko">Ton navigateur ne propose pas de synthèse vocale.</p>`}
+  ${bar(st.i, st.list.length)}<div class="qbox"><div class="q">${esc(ref.c.r)}</div><div class="fb" id="lv" style="${st.reveal ? "" : "visibility:hidden"}">${esc(ref.c.v)}</div></div>
+  <div class="acts"><button class="pri" data-a="ls-play">${st.play ? "Pause" : "Lecture"}</button><button class="ghost" data-a="ls-next">Suivante</button></div>
+  <label for="pz">Pause pour réfléchir : ${st.pause} s</label><input id="pz" type="range" min="1" max="10" value="${st.pause}">
+  <label for="rt">Vitesse : ${S.prefs.rate}×</label><input id="rt" type="range" min="0.6" max="1.6" step="0.1" value="${S.prefs.rate}">
+  <label for="vc">Voix</label><select id="vc">${voices.map(v => `<option ${v.name === S.prefs.voice ? "selected" : ""}>${esc(v.name)}</option>`).join("") || "<option>Voix par défaut</option>"}</select>`;
+}
+function listenStep(){
+  if (!st.play) return;
+  const ref = st.list[st.i]; st.reveal = false; render();
+  speak(ref.c.r, () => { if (!st.play) return; st.wait = setTimeout(() => { if (!st.play) return; st.reveal = true; render(); speak(ref.c.v, () => { if (!st.play) return; logAct("cards"); st.wait = setTimeout(() => { if (!st.play) return; st.i = (st.i + 1) % st.list.length; listenStep(); }, 1200); }); }, st.pause * 1000); });
+}
+/* Dictée */
+function mDictee(P){
+  if (!st.list) { st.list = shuffle(P.cards); st.i = 0; st.ok = 0; after = () => speak(st.list[0].c.r); }
+  if (st.i >= st.list.length) return `<div class="qbox"><div class="q">${st.ok} / ${st.list.length}</div></div><div class="acts"><button class="pri" data-a="reset">Recommencer</button></div>`;
+  const ref = st.list[st.i];
+  return `${bar(st.i, st.list.length)}<p class="lead">Écoute la question (le texte est caché), puis tape la réponse.</p><div class="qbox"><div class="acts"><button class="pri" data-a="d-say">▶ Réécouter</button><button class="ghost" data-a="d-peek">Voir la question</button></div>${st.peek ? `<div class="q">${esc(ref.c.r)}</div>` : ""}
+  <label for="w">Ta réponse</label><input id="w" autocomplete="off" ${st.res ? "disabled" : ""} value="${esc(st.typed || "")}">
+  ${st.res ? `<div class="fb ${st.res > 0 ? "ok" : "ko"}">${st.res > 0 ? "Correct." : "Attendu : " + esc(ref.c.v)}</div><div class="acts"><button class="pri" data-a="d-next">Suivante (Entrée)</button></div>` : `<div class="acts"><button class="pri" data-a="d-check">Valider (Entrée)</button></div>`}</div>`;
+}
+/* Oral */
+let rec = null, recChunks = [], recStream = null;
+function stopRec(){ try { if (rec && rec.state !== "inactive") rec.stop(); } catch {} if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; } }
+function mOral(P){
+  if (!st.list) { st.list = shuffle(P.cards); st.i = 0; st.secs = 60; }
+  const ref = st.list[st.i % st.list.length];
+  return `<p class="lead">Explique la notion à voix haute comme devant un jury, sans regarder. Enregistre-toi, réécoute-toi, puis compare avec la réponse.</p>
+  <div class="qbox"><div class="q">Explique : ${esc(ref.c.r)}</div>
+  <div class="timer" id="otime" style="font-size:64px">${st.left ?? st.secs} s</div>
+  <div class="acts">${st.recording ? `<button class="pri" data-a="o-stop"><span class="rec"></span> Arrêter</button>` : `<button class="pri" data-a="o-rec">● Enregistrer (${st.secs} s)</button>`}<button class="ghost" data-a="o-reveal">Voir la réponse</button><button class="ghost" data-a="o-next">Autre notion</button></div>
+  ${st.audio ? `<audio controls src="${st.audio}" style="width:100%"></audio>` : ""}
+  ${st.reveal ? `<div class="fb">${esc(ref.c.v)}</div><div class="acts"><button data-a="o-grade" data-v="1">J'ai tout dit</button><button data-a="o-grade" data-v="0">Il me manquait des éléments</button></div>` : ""}</div>
+  <label for="os">Durée</label><select id="os">${[30, 60, 90, 120, 180].map(n => `<option value="${n}" ${n === st.secs ? "selected" : ""}>${n} s</option>`).join("")}</select>`;
+}
+
+/* =================== IA & PROMPTS =================== */
+function vIA(){
+  const list = [...S.ia].sort((a, b) => (b.fav - a.fav) || a.nom.localeCompare(b.nom));
+  return `<h1>Mes IA</h1><p class="lead">Tes outils d'IA, avec ce à quoi chacun te sert le mieux.</p><div class="acts"><button class="pri" data-a="add-ia">+ Ajouter une IA</button></div>
+  <div class="grid">${list.map(x => `<div class="item"><strong>${x.fav ? "★ " : ""}${esc(x.nom)}</strong><span>${esc(x.usage)}</span><span class="row">${String(x.tags || "").split(",").filter(t => t.trim()).map(t => `<span class="chip">${esc(t.trim())}</span>`).join("")}</span>
+  <span class="row">${/^https?:\/\//.test(x.url) ? `<a class="btn sm pri" style="min-height:36px" href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}<button class="sm ghost" data-a="fav-ia" data-id="${x.id}">${x.fav ? "Retirer ★" : "★"}</button><button class="sm ghost" data-a="edit-ia" data-id="${x.id}">Modifier</button><button class="sm ghost" data-a="del-ia" data-id="${x.id}" aria-label="Supprimer">✕</button></span></div>`).join("")}</div>`;
+}
+function iaForm(x = {}){ return `<h2 style="margin-top:0">${x.id ? "Modifier" : "Nouvelle"} IA</h2><label for="i1">Nom</label><input id="i1" name="nom" required value="${esc(x.nom || "")}"><label for="i2">Lien (https://…)</label><input id="i2" name="url" type="url" value="${esc(x.url || "")}"><label for="i3">À quoi elle me sert</label><textarea id="i3" name="usage" rows="3">${esc(x.usage || "")}</textarea><label for="i4">Étiquettes (séparées par des virgules)</label><input id="i4" name="tags" value="${esc(x.tags || "")}">`; }
+function vPrompts(){
+  const tags = [...new Set(S.prompts.flatMap(p => String(p.tags || "").split(",").map(t => t.trim()).filter(Boolean)))];
+  const list = S.prompts.filter(p => !st.tag || String(p.tags).split(",").map(t => t.trim()).includes(st.tag));
+  return `<h1>Prompts</h1><p class="lead">Ta bibliothèque de prompts. Remplace les [CROCHETS] avant d'envoyer, ou remplis-les ci-dessous au moment de copier.</p>
+  <div class="acts"><button class="pri" data-a="add-prompt">+ Nouveau prompt</button></div>
+  <div class="acts">${["", ...tags].map(t => `<button class="sm ${st.tag === t || (!st.tag && !t) ? "pri" : "ghost"}" data-a="tag" data-t="${esc(t)}">${t ? esc(t) : "Tous"}</button>`).join("")}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${list.map(p => `<div class="item"><strong>${esc(p.titre)}</strong><div class="pre">${esc(p.texte)}</div><span class="row">${String(p.tags || "").split(",").filter(t => t.trim()).map(t => `<span class="chip">${esc(t.trim())}</span>`).join("")}</span><span class="row"><button class="sm pri" data-a="use-prompt" data-id="${p.id}">Remplir et copier</button><button class="sm" data-a="copy-prompt" data-id="${p.id}">Copier</button><button class="sm ghost" data-a="edit-prompt" data-id="${p.id}">Modifier</button><button class="sm ghost" data-a="del-prompt" data-id="${p.id}" aria-label="Supprimer">✕</button></span></div>`).join("")}</div>`;
+}
+function promptForm(p = {}){ return `<h2 style="margin-top:0">${p.id ? "Modifier le" : "Nouveau"} prompt</h2><label for="p1">Titre</label><input id="p1" name="titre" required value="${esc(p.titre || "")}"><label for="p2">Texte (variables entre [CROCHETS])</label><textarea id="p2" name="texte" rows="12" required>${esc(p.texte || "")}</textarea><label for="p3">Étiquettes</label><input id="p3" name="tags" value="${esc(p.tags || "")}">`; }
+
+/* =================== MINUTEUR =================== */
+const T = {left: null, run: false, phase: "travail", id: null, cours: ""};
+function vTimer(){
+  if (T.left === null) T.left = S.prefs.pomo * 60;
+  return `<h1>Minuteur Pomodoro</h1><p class="lead">${S.prefs.pomo} min de travail, ${S.prefs.pause} min de pause. Les minutes de travail sont comptées dans ton activité.</p>
+  <div class="timerbox"><div>${T.phase === "travail" ? "Travail" : "Pause"}</div><div class="timer" id="tm">${pad(Math.floor(T.left / 60))}:${pad(T.left % 60)}</div>
+  <div class="acts"><button class="pri" data-a="tm-go">${T.run ? "Pause" : "Démarrer"}</button><button data-a="tm-reset">Réinitialiser</button><button data-a="tm-skip">Passer à ${T.phase === "travail" ? "la pause" : "travailler"}</button></div>
+  <label for="tc" style="color:#111">Cours travaillé</label><select id="tc">${courseOpts(T.cours)}</select></div>
+  <div class="acts"><label style="margin:0">Travail <select id="tw" style="width:auto">${[15, 20, 25, 30, 45, 50, 60, 75].map(n => `<option ${n === S.prefs.pomo ? "selected" : ""}>${n}</option>`).join("")}</select> min</label><label style="margin:0">Pause <select id="tp" style="width:auto">${[3, 5, 10, 15].map(n => `<option ${n === S.prefs.pause ? "selected" : ""}>${n}</option>`).join("")}</select> min</label></div>
+  <h2>Temps par cours (total)</h2>${S.cours.filter(c => c.min).length ? `<div class="scroll"><table><tbody>${S.cours.filter(c => c.min).sort((a, b) => b.min - a.min).map(c => `<tr><td><span class="sw" style="background:${esc(c.couleur)}"></span>${esc(c.nom)}</td><td style="text-align:right;white-space:nowrap">${Math.floor(c.min / 60)} h ${pad(c.min % 60)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">Pas encore de séance enregistrée.</p>`}`;
+}
+function tmTick(){
+  T.left--;
+  if (T.phase === "travail" && T.left % 60 === 0) { logAct("min"); const c = course(T.cours); if (c) { c.min = (c.min || 0) + 1; save(); } }
+  if (T.left <= 0) { beep(); T.phase = T.phase === "travail" ? "pause" : "travail"; T.left = (T.phase === "travail" ? S.prefs.pomo : S.prefs.pause) * 60; toast(T.phase === "pause" ? "Pause !" : "On reprend"); }
+  const el = document.getElementById("tm"); if (el) el.textContent = pad(Math.floor(T.left / 60)) + ":" + pad(T.left % 60);
+  document.title = (T.run ? pad(Math.floor(T.left / 60)) + ":" + pad(T.left % 60) + " · " : "") + "Studio de Mustaf";
+  if (route().v === "minuteur" && T.left % 60 === 0) render();
+}
+
+/* =================== SAUVEGARDE & RECHERCHE =================== */
+function vBackup(){
+  const size = new Blob([JSON.stringify(S)]).size;
+  return `<h1>Sauvegarde</h1><p class="lead">Tes données sont enregistrées dans ce navigateur, sur cet appareil (${(size / 1024).toFixed(0)} Ko). Si tu vides le cache ou changes d'appareil, elles disparaissent : exporte une copie chaque semaine et range-la dans ton Drive.</p>
+  <div class="acts"><button class="pri" data-a="export">Exporter (.json)</button><button data-a="copy-json">Copier les données</button><label class="btn" for="imp" style="margin:0">Importer un fichier</label><input id="imp" type="file" accept=".json,application/json" hidden></div>
+  <h2>Réglages</h2><label for="np">Nouvelles cartes par jour en révision espacée</label><input id="np" type="number" min="1" max="200" value="${S.prefs.newPerDay}" style="max-width:160px">
+  <h2>Zone sensible</h2><div class="acts"><button class="ghost" data-a="wipe">${st.wipe ? "Confirmer : tout effacer" : "Tout effacer et repartir de zéro"}</button></div>`;
+}
+function vSearch(){
+  const q = norm(st.q || ""); if (q.length < 2) return `<h1>Recherche</h1><p class="note">Tape au moins 2 caractères.</p>`;
+  const hit = t => norm(t).includes(q);
+  const cards = S.decks.flatMap(d => d.cards.filter(c => hit(c.r) || hit(c.v)).map(c => ({c, d})));
+  const notes = S.cours.flatMap(c => c.notes.filter(n => hit(n.titre) || hit(n.texte)).map(n => ({n, c})));
+  const pr = S.prompts.filter(p => hit(p.titre) || hit(p.texte)), ia = S.ia.filter(x => hit(x.nom) || hit(x.usage) || hit(x.tags));
+  return `<h1>Résultats pour « ${esc(st.q)} »</h1>
+  ${notes.length ? `<h2>Notes (${notes.length})</h2><div class="grid">${notes.map(({n, c}) => `<a class="item" href="#note-${n.id}"><strong>${esc(n.titre)}</strong><span class="note">${esc(c.nom)}</span></a>`).join("")}</div>` : ""}
+  ${cards.length ? `<h2>Cartes (${cards.length})</h2><div class="scroll"><table><tbody>${cards.slice(0, 60).map(({c, d}) => `<tr><td>${esc(c.r)}</td><td>${esc(c.v)}</td><td><a href="#paquet-${d.id}">${esc(d.nom)}</a></td></tr>`).join("")}</tbody></table></div>` : ""}
+  ${pr.length ? `<h2>Prompts (${pr.length})</h2><div class="grid">${pr.map(p => `<a class="item" href="#prompts"><strong>${esc(p.titre)}</strong></a>`).join("")}</div>` : ""}
+  ${ia.length ? `<h2>IA (${ia.length})</h2><div class="grid">${ia.map(x => `<a class="item" href="#ia"><strong>${esc(x.nom)}</strong><span class="note">${esc(x.usage)}</span></a>`).join("")}</div>` : ""}
+  ${!notes.length && !cards.length && !pr.length && !ia.length ? `<p class="note">Aucun résultat.</p>` : ""}`;
+}
+
+/* =================== ÉVÉNEMENTS =================== */
+const P_ = () => pool(route().b);
+function rerender(focus){ render(); if (focus) document.getElementById(focus)?.focus(); }
+function learnAnswer(ok){ const id = st.cur.c.id; st.ok = ok; st.ans = ok ? 1 : 0; logAct("cards"); if (ok) st.lp.set(id, st.lp.get(id) + 1); else { st.lp.set(id, 0); upd(st.cur, {star: true}); } }
+function learnNext(){ const r = st.round.shift(); if (!st.ok) st.round.push(r); st.cur = null; st.ans = undefined; st.typed = ""; st.ok = 0; rerender("w"); }
+function testAnswer(ok, extra = {}){ const q = st.test.qs[st.test.i]; Object.assign(q, {answered: true, ok}, extra); logAct("cards"); if (!ok) upd(q.ref, {star: true}); }
+app.addEventListener("click", async e => {
+  const el = e.target.closest("[data-a]"); if (!el) return;
+  const a = el.dataset.a, id = el.dataset.id;
+  const r = route();
+  switch (a) {
+    case "add-course": return openDlg(courseForm(), d => { S.cours.push({id: uid(), ...d, notes: []}); });
+    case "edit-course": { const c = course(id); return openDlg(courseForm(c), d => { Object.assign(c, d); }); }
+    case "del-course": { if (!st.conf) { st.conf = true; el.textContent = "Confirmer (notes supprimées)"; return; } S.cours = S.cours.filter(c => c.id !== id); S.decks.forEach(d => { if (d.coursId === id) d.coursId = ""; }); save(); location.hash = "cours"; return; }
+    case "add-note": { const c = course(id); return openDlg(noteForm(), d => { const n = {id: uid(), ...d}; c.notes.push(n); setTimeout(() => location.hash = "note-" + n.id); }); }
+    case "edit-note": { const {n} = findNote(id); return openDlg(noteForm(n), d => { Object.assign(n, d); }); }
+    case "del-note": { if (!st.conf) { st.conf = true; el.textContent = "Confirmer la suppression"; return; } const {c} = findNote(id); c.notes = c.notes.filter(n => n.id !== id); save(); location.hash = "cours-" + c.id; return; }
+    case "speak-note": { const {n} = findNote(id); if (TTS && speechSynthesis.speaking) { speechSynthesis.cancel(); return; } speak(n.texte.replace(/\*\*|\{\{|\}\}/g, "")); return; }
+    case "note-cards": { const {c, n} = findNote(id); const cards = parseCards(n.texte, "auto"); if (!cards.length) { toast("Aucune ligne « terme : définition » trouvée"); return; } const d = {id: uid(), nom: n.titre, coursId: c.id, cards}; S.decks.push(d); save(); toast(cards.length + " cartes créées"); location.hash = "paquet-" + d.id; return; }
+    case "cloze-check": case "cloze-show": { let ok = 0; app.querySelectorAll(".cloze input").forEach(i => { const want = st.cloze[+i.dataset.k]; if (a === "cloze-show") i.value = want; const g = close(i.value, want) > 0; i.classList.toggle("good", g); i.classList.toggle("badc", !g); if (g) ok++; }); if (a === "cloze-check") { document.getElementById("clozeRes").innerHTML = `<div class="fb ${ok === st.cloze.length ? "ok" : "ko"}">${ok} / ${st.cloze.length} trous corrects.</div>`; logAct("cards", st.cloze.length); } return; }
+    case "blurt-check": { const {n} = findNote(id); const mine = new Set(keywords(document.getElementById("blurt").value).keys()); const kw = keywords(n.texte); const miss = [...kw.keys()].filter(k => !mine.has(k)); const found = kw.size - miss.length; const pc = kw.size ? Math.round(found / kw.size * 100) : 0; const txt = document.getElementById("blurt").value;
+      st.blurtRes = `<p class="note"><a href="#note-${n.id}">${esc(n.titre)}</a></p><h1>${pc} % des mots-clés retrouvés</h1><p class="lead">${found} sur ${kw.size}. En surligné rouge : ce que tu as oublié. Refais l'exercice demain sur ces points.</p>
+      <div class="hero" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div><h2 style="margin-top:0">Ce que j'ai écrit</h2><div class="notebody">${esc(txt) || "<em>vide</em>"}</div></div><div><h2 style="margin-top:0">La note</h2><div class="notebody">${esc(n.texte.replace(/\*\*|\{\{|\}\}/g, "")).replace(/[\p{L}\p{N}]+/gu, w => miss.includes(norm(w)) ? `<mark class="miss">${w}</mark>` : w)}</div></div></div>
+      <div class="acts"><button class="pri" data-a="blurt-again">Recommencer</button></div>`; logAct("cards", 5); render(); return; }
+    case "blurt-again": st.blurtRes = null; render(); return;
+    case "add-deck": return openDlg(`<h2 style="margin-top:0">Nouveau paquet</h2><label for="d1">Nom</label><input id="d1" name="nom" required placeholder="Droit — Ch. 2 Les contrats"><label for="d2">Cours</label><select id="d2" name="coursId">${courseOpts(id)}</select>`, d => { const x = {id: uid(), ...d, cards: []}; S.decks.push(x); setTimeout(() => location.hash = "paquet-" + x.id); });
+    case "edit-deck": { const d = deck(id); return openDlg(`<h2 style="margin-top:0">Modifier le paquet</h2><label for="d1">Nom</label><input id="d1" name="nom" required value="${esc(d.nom)}"><label for="d2">Cours</label><select id="d2" name="coursId">${courseOpts(d.coursId)}</select>`, x => { Object.assign(d, x); }); }
+    case "del-deck": { if (!st.conf) { st.conf = true; el.textContent = "Confirmer la suppression"; return; } S.decks = S.decks.filter(d => d.id !== id); save(); location.hash = "paquets"; return; }
+    case "add-card": { const d = deck(id); return openDlg(`<h2 style="margin-top:0">Nouvelle carte</h2><label for="k1">Recto (question, terme)</label><textarea id="k1" name="r" rows="3" required></textarea><label for="k2">Verso (réponse, définition + source)</label><textarea id="k2" name="v" rows="4" required></textarea><p class="note">Enregistrer ajoute la carte et garde la fenêtre ouverte pour la suivante.</p>`, (x, f) => { d.cards.push(newCard(x.r.trim(), x.v.trim())); save(); f.reset(); f.querySelector("textarea").focus(); toast("Carte ajoutée (" + d.cards.length + ")"); render(); return false; }); }
+    case "edit-card": { const d = deck(el.dataset.d), k = d.cards.find(x => x.id === id); return openDlg(`<h2 style="margin-top:0">Modifier la carte</h2><label for="k1">Recto</label><textarea id="k1" name="r" rows="3" required>${esc(k.r)}</textarea><label for="k2">Verso</label><textarea id="k2" name="v" rows="4" required>${esc(k.v)}</textarea>`, x => { k.r = x.r.trim(); k.v = x.v.trim(); }); }
+    case "del-card": { const d = deck(el.dataset.d); d.cards = d.cards.filter(x => x.id !== id); save(); render(); return; }
+    case "star": { const d = deck(el.dataset.d), k = d.cards.find(x => x.id === id); k.star = !k.star; save(); render(); return; }
+    case "import": { const d = deck(id); return openDlg(`<h2 style="margin-top:0">Importer des cartes</h2><p class="note">Une carte par ligne : « terme ; définition ». Colle directement la réponse du prompt « Générer des flashcards importables ».</p><label for="im1">Séparateur</label><select id="im1" name="sep"><option value="auto">Automatique (; puis tab puis :)</option><option value=";">Point-virgule ;</option><option value="tab">Tabulation (Excel, Quizlet)</option><option value=" - ">Tiret  - </option><option value=":">Deux-points :</option></select><label for="im2">Cartes</label><textarea id="im2" name="txt" rows="12" required placeholder="Contrat synallagmatique ; contrat qui crée des obligations réciproques entre les parties"></textarea>`, x => { const cards = parseCards(x.txt, x.sep); if (!cards.length) { toast("Aucune carte reconnue : vérifie le séparateur"); return false; } d.cards.push(...cards); toast(cards.length + " cartes importées"); }); }
+    /* modes */
+    case "flip": st.flip = !st.flip; el.classList.toggle("on", st.flip); return;
+    case "c-next": st.i = (st.i + 1) % st.list.length; st.flip = false; logAct("cards"); render(); return;
+    case "c-prev": st.i = (st.i - 1 + st.list.length) % st.list.length; st.flip = false; render(); return;
+    case "c-shuffle": st.list = shuffle(st.list); st.i = 0; st.flip = false; toast("Mélangé"); render(); return;
+    case "c-swap": st.swap = !st.swap; st.flip = false; render(); return;
+    case "c-star": { const ref = st.list ? st.list[st.i] : st.queue[0]; upd(ref, {star: !ref.c.star}); render(); return; }
+    case "c-say": { const ref = st.list ? st.list[st.i] : st.queue[0]; speak(st.flip || st.show ? ref.c.v : ref.c.r); return; }
+    case "srs-show": st.show = true; render(); return;
+    case "g": { const ref = st.queue.shift(), q = +el.dataset.q; upd(ref, schedule(ref.c, q)); logAct("cards"); if (q < 3) st.queue.push(ref); else st.done++; st.show = false; render(); return; }
+    case "l-opt": { const i = +el.dataset.i; learnAnswer(st.opts[i] === st.cur.c.v); st.ans = i; render(); return; }
+    case "l-write": { st.typed = document.getElementById("w").value; learnAnswer(close(st.typed, st.cur.c.v)); render(); return; }
+    case "l-idk": st.typed = ""; learnAnswer(0); render(); return;
+    case "l-override": st.lp.set(st.cur.c.id, st.lp.get(st.cur.c.id) + 1); st.ok = 2; upd(st.cur, {star: false}); learnNext(); return;
+    case "l-next": learnNext(); return;
+    case "t-start": { const n = Math.max(1, Math.min(P_().cards.length, +document.getElementById("tn").value || 10)); const types = [...app.querySelectorAll("input[name=tt]:checked")].map(x => x.value); if (!types.length) { toast("Choisis au moins un type"); return; } st.test = buildTest(P_(), n, types); rerender("w"); return; }
+    case "t-opt": { const q = st.test.qs[st.test.i], i = +el.dataset.i; testAnswer(q.opts[i] === q.ref.c.v, {pick: i}); render(); return; }
+    case "t-vf": { const q = st.test.qs[st.test.i]; testAnswer((el.dataset.v === "1") === q.truth); render(); return; }
+    case "t-write": { const q = st.test.qs[st.test.i], g = document.getElementById("w").value; testAnswer(close(g, q.ref.c.v) > 0, {given: g}); render(); return; }
+    case "t-override": { const q = st.test.qs[st.test.i]; q.ok = true; upd(q.ref, {star: false}); render(); return; }
+    case "t-next": st.test.i++; rerender("w"); return;
+    case "m": { const i = +el.dataset.i, t = st.tiles[i]; if (st.done.has(t.k)) return; st.bad = null;
+      if (st.sel === null || st.sel === i) { st.sel = st.sel === i ? null : i; }
+      else if (st.tiles[st.sel].k === t.k) { st.done.add(t.k); st.sel = null; }
+      else { st.bad = [st.sel, i]; st.err++; st.pen++; st.sel = null; }
+      render(); return; }
+    case "ls-play": st.play = !st.play; if (st.play) listenStep(); else { clearTimeout(st.wait); if (TTS) speechSynthesis.cancel(); render(); } return;
+    case "ls-next": clearTimeout(st.wait); if (TTS) speechSynthesis.cancel(); st.i = (st.i + 1) % st.list.length; st.reveal = false; if (st.play) listenStep(); else render(); return;
+    case "d-say": speak(st.list[st.i].c.r); return;
+    case "d-peek": st.peek = !st.peek; st.typed = document.getElementById("w").value; rerender("w"); return;
+    case "d-check": { st.typed = document.getElementById("w").value; st.res = close(st.typed, st.list[st.i].c.v) > 0 ? 1 : -1; if (st.res > 0) st.ok++; logAct("cards"); render(); return; }
+    case "d-next": st.i++; st.res = 0; st.typed = ""; st.peek = false; rerender("w"); if (st.i < st.list.length) speak(st.list[st.i].c.r); return;
+    case "o-rec": {
+      if (!navigator.mediaDevices || !window.MediaRecorder) { toast("Enregistrement non disponible : explique quand même à voix haute"); st.recording = true; }
+      else { try { recStream = await navigator.mediaDevices.getUserMedia({audio: true}); recChunks = []; rec = new MediaRecorder(recStream); rec.ondataavailable = ev => recChunks.push(ev.data); rec.onstop = () => { if (recChunks.length) { st.audio = URL.createObjectURL(new Blob(recChunks, {type: rec.mimeType})); } st.recording = false; if (route().v === "mode") render(); }; rec.start(); st.recording = true; } catch { toast("Micro refusé : explique quand même à voix haute"); st.recording = true; } }
+      st.left = st.secs; st.audio = null; clearInterval(st.tick);
+      st.tick = setInterval(() => { st.left--; const o = document.getElementById("otime"); if (o) o.textContent = st.left + " s"; if (st.left <= 0) { clearInterval(st.tick); beep(); stopRec(); st.recording = false; st.left = 0; render(); } }, 1000);
+      render(); return; }
+    case "o-stop": clearInterval(st.tick); stopRec(); st.recording = false; render(); return;
+    case "o-reveal": st.reveal = true; render(); return;
+    case "o-grade": { const ref = st.list[st.i % st.list.length]; upd(ref, {star: el.dataset.v !== "1"}); logAct("cards"); }
+    // fallthrough
+    case "o-next": clearInterval(st.tick); stopRec(); st.i++; st.left = null; st.reveal = false; st.audio = null; st.recording = false; render(); return;
+    case "reset": { const keep = {q: st.q, n: st.n}; st = keep; render(); return; }
+    /* IA & prompts */
+    case "add-ia": return openDlg(iaForm(), d => { S.ia.push({id: uid(), fav: false, ...d}); });
+    case "edit-ia": { const x = byId(S.ia, id); return openDlg(iaForm(x), d => { Object.assign(x, d); }); }
+    case "fav-ia": { const x = byId(S.ia, id); x.fav = !x.fav; save(); render(); return; }
+    case "del-ia": S.ia = S.ia.filter(x => x.id !== id); save(); render(); toast("IA supprimée"); return;
+    case "add-prompt": return openDlg(promptForm(), d => { S.prompts.unshift({id: uid(), ...d}); });
+    case "edit-prompt": { const p = byId(S.prompts, id); return openDlg(promptForm(p), d => { Object.assign(p, d); }); }
+    case "del-prompt": S.prompts = S.prompts.filter(x => x.id !== id); save(); render(); toast("Prompt supprimé"); return;
+    case "copy-prompt": return copy(byId(S.prompts, id).texte);
+    case "use-prompt": { const p = byId(S.prompts, id); const vars = [...new Set(p.texte.match(/\[[A-ZÀ-Ü0-9 _'-]+\]/g) || [])]; if (!vars.length) return copy(p.texte);
+      dlg.innerHTML = `<form method="dialog"><h2 style="margin-top:0">${esc(p.titre)}</h2>${vars.map((v, i) => `<label for="v${i}">${esc(v.slice(1, -1))}</label><input id="v${i}" name="${i}" ${v === "[COURS]" ? `list="lc"` : ""}>`).join("")}<datalist id="lc">${S.cours.map(c => `<option>${esc(c.nom)}</option>`).join("")}</datalist><div class="acts"><button class="pri">Copier le prompt</button><button type="button" class="ghost" data-close>Annuler</button></div></form>`;
+      const f = dlg.querySelector("form"); dlg.querySelector("[data-close]").onclick = () => dlg.close();
+      f.onsubmit = ev => { ev.preventDefault(); let t = p.texte; vars.forEach((v, i) => { const val = f.elements[String(i)].value.trim(); if (val) t = t.split(v).join(val); }); copy(t); dlg.close(); };
+      dlg.showModal(); f.querySelector("input").focus(); return; }
+    case "tag": st.tag = el.dataset.t; render(); return;
+    /* minuteur */
+    case "tm-go": T.run = !T.run; clearInterval(T.id); if (T.run) T.id = setInterval(tmTick, 1000); else document.title = "Studio de Mustaf"; render(); return;
+    case "tm-reset": T.run = false; clearInterval(T.id); T.phase = "travail"; T.left = S.prefs.pomo * 60; document.title = "Studio de Mustaf"; render(); return;
+    case "tm-skip": T.phase = T.phase === "travail" ? "pause" : "travail"; T.left = (T.phase === "travail" ? S.prefs.pomo : S.prefs.pause) * 60; render(); return;
+    /* sauvegarde */
+    case "export": download("studio-mustaf-" + today() + ".json", JSON.stringify(S, null, 1)); toast("Fichier exporté"); return;
+    case "copy-json": return copy(JSON.stringify(S));
+    case "wipe": if (!st.wipe) { st.wipe = true; render(); return; } S = seed(); S.decks = []; save(); st = {}; toast("Tout a été effacé"); location.hash = "accueil"; render(); return;
+  }
+});
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "q") { st.q = t.value; clearTimeout(st.qt); st.qt = setTimeout(() => { if (st.q.trim().length >= 2) { if (route().v !== "recherche") location.hash = "recherche"; else { render(); const q = document.getElementById("q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); } } }, 250); return; }
+  if (t.id === "pz") { st.pause = +t.value; t.previousElementSibling.textContent = `Pause pour réfléchir : ${st.pause} s`; }
+  if (t.id === "rt") { S.prefs.rate = +t.value; save(); t.previousElementSibling.textContent = `Vitesse : ${S.prefs.rate}×`; }
+  if (t.id === "np") { S.prefs.newPerDay = Math.max(1, +t.value || 20); save(); }
+});
+app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "vc") { S.prefs.voice = t.value; save(); }
+  if (t.id === "os") { st.secs = +t.value; st.left = null; render(); }
+  if (t.id === "tc") T.cours = t.value;
+  if (t.id === "tw") { S.prefs.pomo = +t.value; save(); if (!T.run && T.phase === "travail") T.left = S.prefs.pomo * 60; render(); }
+  if (t.id === "tp") { S.prefs.pause = +t.value; save(); render(); }
+  if (t.id === "imp" && t.files[0]) { const fr = new FileReader(); fr.onload = () => { try { const d = JSON.parse(fr.result); if (!d.cours || !d.decks) throw 0; S = {...seed(), ...d, prefs: {...seed().prefs, ...(d.prefs || {})}}; save(); toast("Données importées"); render(); } catch { toast("Fichier non reconnu"); } }; fr.readAsText(t.files[0]); }
+});
+document.addEventListener("keydown", e => {
+  if (dlg.open) return;
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || (e.key === " " && document.activeElement.tagName === "BUTTON");
+  const r = route(); if (r.v !== "mode") return;
+  const click = sel => { const b = app.querySelector(sel); if (b && !b.disabled) { e.preventDefault(); b.click(); } };
+  if (e.key === "Enter") { if (document.activeElement.id === "w" && !document.activeElement.disabled) return click("[data-a=l-write],[data-a=t-write],[data-a=d-check]"); return click("[data-a=l-next],[data-a=t-next],[data-a=d-next]"); }
+  if (typing) return;
+  if (r.a === "cartes") { if (e.key === " ") click("[data-a=flip]"); if (e.key === "ArrowRight") click("[data-a=c-next]"); if (e.key === "ArrowLeft") click("[data-a=c-prev]"); }
+  if (r.a === "srs") { if (e.key === " ") click("[data-a=srs-show]"); const m = {1: 0, 2: 3, 3: 4, 4: 5}[e.key]; if (m !== undefined) click(`[data-a=g][data-q="${m}"]`); }
+  if (/^[1-4]$/.test(e.key)) click(`[data-a=l-opt][data-i="${+e.key - 1}"],[data-a=t-opt][data-i="${+e.key - 1}"]`);
+});
+app.addEventListener("keydown", e => { if (e.target.matches(".flip") && e.key === "Enter") { e.preventDefault(); e.target.click(); } });
+render();
+}
+</script>
+</body>
+</html>
